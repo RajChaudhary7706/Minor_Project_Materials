@@ -53,7 +53,7 @@ export function Ai() {
               onClick={() => setActive(index)}
               className={`group relative border px-3 py-3 text-left transition-colors ${
                 index === active
-                  ? "border-[var(--signal)] bg-[var(--signal)]/10"
+                  ? "border-[var(--signal)] [background:color-mix(in_srgb,var(--signal)_10%,transparent)]"
                   : "border-white/15 hover:border-white/35"
               }`}
             >
@@ -78,7 +78,7 @@ export function Ai() {
         </div>
 
         <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-          <div className="border border-white/15 bg-[var(--chamber-0)]/60 p-5 sm:p-6" data-reveal>
+          <div className="border border-white/15 [background:color-mix(in_srgb,var(--chamber-0)_60%,transparent)] p-5 sm:p-6" data-reveal>
             <h3 className="display mt-2 text-[clamp(1.7rem,2.8vw,2.5rem)] text-[var(--paper)]">
               {stage.title}
             </h3>
