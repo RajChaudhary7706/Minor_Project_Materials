@@ -49,7 +49,7 @@ export function Limits() {
     <section
       id="limits"
       ref={root}
-      className="wedge-dark border-b border-black/40 px-5 py-20 text-[var(--paper)] sm:px-8 sm:py-28"
+      className="wedge-dark flex min-h-[100svh] flex-col justify-center border-b border-black/40 px-5 py-20 text-[var(--paper)] sm:px-8 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <StationHeader

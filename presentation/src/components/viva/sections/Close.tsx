@@ -21,7 +21,7 @@ export function Close() {
     <section
       id="close"
       ref={root}
-      className="wedge-field relative overflow-hidden px-5 pb-14 pt-20 sm:px-8 sm:pt-28"
+      className="wedge-field relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pb-14 pt-20 sm:px-8 sm:pt-28"
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
