@@ -2,7 +2,8 @@
 
 import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, Line, OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
+import { SceneHtml } from "./SceneHtml";
 import * as THREE from "three";
 
 interface AudioCoreContentProps {
@@ -174,7 +175,7 @@ export function AudioCoreContent({
                 <sphereGeometry args={[0.16, 20, 20]} />
                 <meshStandardMaterial color={node.color} roughness={0.25} metalness={0.2} />
               </mesh>
-              <Html
+              <SceneHtml
                 position={[node.pos[0], node.pos[1] + 0.34, node.pos[2]]}
                 center
                 distanceFactor={8}
@@ -182,7 +183,7 @@ export function AudioCoreContent({
                 <div className="px-2 py-0.5 rounded bg-white/95 border border-slate-300 text-[10px] font-mono font-semibold text-slate-900 whitespace-nowrap shadow-sm pointer-events-none">
                   {label}
                 </div>
-              </Html>
+              </SceneHtml>
             </group>
           );
         })}

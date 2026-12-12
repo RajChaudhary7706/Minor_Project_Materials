@@ -2,7 +2,8 @@
 
 import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, Line, OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
+import { SceneHtml } from "./SceneHtml";
 import * as THREE from "three";
 import { KNOWLEDGE_NODES_3D, GraphNode3D } from "@/data/sceneData";
 
@@ -74,7 +75,7 @@ export function SixStagePipeline3DContent({
               <octahedronGeometry args={[0.36, 0]} />
               <meshStandardMaterial color={s.color} roughness={0.25} metalness={0.3} />
             </mesh>
-            <Html position={[0, 0.62, 0]} center distanceFactor={8}>
+            <SceneHtml position={[0, 0.62, 0]} center distanceFactor={8}>
               <button
                 type="button"
                 onClick={() => onSelectStage(s.stage)}
@@ -86,7 +87,7 @@ export function SixStagePipeline3DContent({
               >
                 {s.label}
               </button>
-            </Html>
+            </SceneHtml>
           </group>
         );
       })}
@@ -155,7 +156,7 @@ export function KnowledgeGraph3DContent({
                 <sphereGeometry args={[0.24, 20, 20]} />
                 <meshStandardMaterial color={n.color} roughness={0.28} metalness={0.2} />
               </mesh>
-              <Html position={[0, 0.4, 0]} center distanceFactor={8}>
+              <SceneHtml position={[0, 0.4, 0]} center distanceFactor={8}>
                 <button
                   type="button"
                   onClick={() => onSelectNode(n)}
@@ -167,7 +168,7 @@ export function KnowledgeGraph3DContent({
                 >
                   {n.label}
                 </button>
-              </Html>
+              </SceneHtml>
             </group>
           );
         })}
@@ -214,12 +215,12 @@ export function Experiments3DBarsContent({
                 <boxGeometry args={[0.56, h, 0.56]} />
                 <meshStandardMaterial color={b.color} roughness={0.28} metalness={0.18} />
               </mesh>
-              <Html position={[0, h + 0.38, 0]} center distanceFactor={8}>
+              <SceneHtml position={[0, h + 0.38, 0]} center distanceFactor={8}>
                 <div className="px-1.5 py-0.5 rounded bg-white/95 border border-slate-300 text-[10px] font-mono text-slate-900 whitespace-nowrap text-center shadow-sm">
                   <div className="text-sky-700 font-bold">{b.val}% DER</div>
                   <div className="text-[9px] text-slate-600">{b.label}</div>
                 </div>
-              </Html>
+              </SceneHtml>
             </group>
           );
         })}

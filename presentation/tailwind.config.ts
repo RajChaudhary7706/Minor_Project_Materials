@@ -9,25 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        lab: {
-          bg: "#F8FAFC",
-          bg2: "#F1F5F9",
-          surface: "#FFFFFF",
-          cyan: "#0284C7",
-          violet: "#6D28D9",
-          blue: "#2563EB",
-          white: "#0F172A",
-          muted: "#475569",
+        ink: "#14161A",
+        foam: "#DEDAD1",
+        paper: "#F4F1EA",
+        signal: "#3FBF93",
+        amber: "#D99A2B",
+        chamber: {
+          0: "#0E0F10",
+          1: "#16181A",
+          2: "#222528",
+          3: "#2F3337",
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "system-ui", "sans-serif"],
-        sans: ['"Inter"', "system-ui", "sans-serif"],
+        display: ['"Barlow Condensed"', "system-ui", "sans-serif"],
+        sans: ['"Archivo"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "monospace"],
-      },
-      boxShadow: {
-        glowCyan: "0 10px 30px rgba(2, 132, 199, 0.14)",
-        glowViolet: "0 10px 30px rgba(109, 40, 217, 0.14)",
       },
     },
   },

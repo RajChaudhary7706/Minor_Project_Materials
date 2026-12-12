@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T12:31:04.856Z",
+  "title": "Design System: Multi-Speaker Conversation Intelligence",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14161A",
+        "tonalRamp": [
+          "#24272e",
+          "#3c424d",
+          "#545c6d",
+          "#6c768c",
+          "#8a93a5",
+          "#a9b0bd",
+          "#c9cdd5",
+          "#e8eaed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#5C5F63",
+        "tonalRamp": [
+          "#27292a",
+          "#424447",
+          "#5d6064",
+          "#777b80",
+          "#94979b",
+          "#b0b3b6",
+          "#cdcfd1",
+          "#eaeaeb"
+        ]
+      },
+      "foam": {
+        "role": "neutral",
+        "displayName": "Wedge Foam",
+        "canonical": "#DEDAD1",
+        "tonalRamp": [
+          "#2e2b24",
+          "#504939",
+          "#706650",
+          "#908467",
+          "#a99e87",
+          "#c0b8a7",
+          "#d7d2c7",
+          "#edece8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Record Paper",
+        "canonical": "#F4F1EA",
+        "tonalRamp": [
+          "#2e2b24",
+          "#514938",
+          "#776949",
+          "#a18b57",
+          "#b7a479",
+          "#c5bba1",
+          "#d8d2c6",
+          "#edece8"
+        ]
+      },
+      "chamber": {
+        "role": "neutral",
+        "displayName": "Instrument Charcoal",
+        "canonical": "#222528",
+        "tonalRamp": [
+          "#25292c",
+          "#3f444a",
+          "#586068",
+          "#727c86",
+          "#8f98a0",
+          "#adb3b9",
+          "#cbcfd3",
+          "#e9ebec"
+        ]
+      },
+      "chamber-deep": {
+        "role": "neutral",
+        "displayName": "Chamber Black",
+        "canonical": "#0E0F10",
+        "tonalRamp": [
+          "#26292c",
+          "#404449",
+          "#5a6067",
+          "#747c84",
+          "#91989e",
+          "#aeb3b8",
+          "#cccfd2",
+          "#e9ebec"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Phosphor",
+        "canonical": "#3FBF93",
+        "tonalRamp": [
+          "#242e2a",
+          "#385148",
+          "#497767",
+          "#57a187",
+          "#79b7a1",
+          "#a1c5b9",
+          "#c6d8d2",
+          "#e8edeb"
+        ]
+      },
+      "signal-deep": {
+        "role": "primary",
+        "displayName": "Deep Signal",
+        "canonical": "#1F6B52",
+        "tonalRamp": [
+          "#242e2a",
+          "#385149",
+          "#497768",
+          "#57a189",
+          "#79b7a2",
+          "#a1c5b9",
+          "#c6d8d2",
+          "#e8edeb"
+        ]
+      },
+      "calibration-amber": {
+        "role": "secondary",
+        "displayName": "Calibration Amber",
+        "canonical": "#D99A2B",
+        "tonalRamp": [
+          "#2e2a24",
+          "#514838",
+          "#776749",
+          "#a18657",
+          "#b7a079",
+          "#c5b8a1",
+          "#d8d1c6",
+          "#edebe8"
+        ]
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Amber Ink",
+        "canonical": "#7A4F0D",
+        "tonalRamp": [
+          "#2e2a24",
+          "#514738",
+          "#776549",
+          "#a18457",
+          "#b79e79",
+          "#c5b7a1",
+          "#d8d1c6",
+          "#edebe8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Station Display",
+        "purpose": "Station titles and the opening thesis, uppercase condensed."
+      },
+      "body": {
+        "displayName": "Reading Grotesk",
+        "purpose": "Prose and explanations, max 62-64ch."
+      },
+      "label": {
+        "displayName": "Instrument Label",
+        "purpose": "Metadata, scope lines, counters, axis labels."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Numbers, formulas, identifiers, states."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances and hover lifts; exponential ease-out from a visible default."
+      },
+      {
+        "name": "signal-sweep",
+        "value": "9s linear infinite",
+        "purpose": "The playhead crossing the opening waveform; disabled under reduced motion."
+      },
+      {
+        "name": "walk-step",
+        "value": "scroll-driven",
+        "purpose": "The DSP stage walk and workflow rail advance with scroll progress."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action on a station: begin, return, or advance.",
+      "html": "<button class=\"ds-btn-primary\">Begin the walkthrough <span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:14px 19px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; border-radius:0; transition:transform 180ms cubic-bezier(0.16,1,0.3,1), background-color 180ms ease; } .ds-btn-primary:hover { transform:translateY(-2px); background:var(--chamber-0); } .ds-btn-primary:active { transform:translateY(0); } .ds-btn-primary:focus-visible { outline:2px solid var(--signal-dim); outline-offset:3px; }"
+    },
+    {
+      "name": "Station Navigation Button",
+      "kind": "nav",
+      "description": "A numbered station in the fixed instrument bar; the active one is inverted.",
+      "html": "<button class=\"ds-station is-active\"><span>04</span> DSP</button>",
+      "css": ".ds-station { padding:6px 8px; border:0; background:transparent; color:rgba(244,241,234,0.55); font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; transition:color 150ms ease, background-color 150ms ease; } .ds-station span { margin-right:4px; opacity:0.6; } .ds-station:hover { color:rgba(244,241,234,0.85); } .ds-station.is-active { background:var(--paper); color:var(--ink); } .ds-station:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }"
+    },
+    {
+      "name": "Instrument Plate",
+      "kind": "card",
+      "refersTo": "instrument-plate",
+      "description": "The charcoal working surface for a reading, scope or stage detail.",
+      "html": "<div class=\"ds-plate\"><p class=\"ds-plate-label\">Inspection scope</p><p class=\"ds-plate-value\">5.99% DER</p></div>",
+      "css": ".ds-plate { padding:20px; border:1px solid var(--chamber-0); background:var(--chamber-2); color:var(--paper); border-radius:0; } .ds-plate-label { margin:0 0 4px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(244,241,234,0.6); } .ds-plate-value { margin:0; font-family:var(--font-mono); font-size:13px; font-variant-numeric:tabular-nums; color:var(--signal); }"
+    },
+    {
+      "name": "Paper Plate",
+      "kind": "card",
+      "refersTo": "paper-plate",
+      "description": "The record surface under a reading: chart panels, stage detail, graph detail.",
+      "html": "<div class=\"ds-paper\"><h3 class=\"ds-paper-title\">Diarization error, same reference</h3><p class=\"ds-paper-meta\">Exp 1 · annotated 30 s meeting</p></div>",
+      "css": ".ds-paper { padding:20px; border:1px solid rgba(20,22,26,0.34); background:var(--paper); color:var(--ink); border-radius:0; } .ds-paper-title { margin:0; font-family:var(--font-display); font-size:1.8rem; font-weight:600; line-height:0.95; text-transform:uppercase; } .ds-paper-meta { margin:6px 0 0; font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "description": "A one-word implementation state: measured, partial, proposed or future.",
+      "html": "<span class=\"ds-tag ds-tag--measured\">Measured</span>",
+      "css": ".ds-tag { display:inline-flex; align-items:center; padding:2px 6px; border:1px solid var(--rule-strong); font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; border-radius:0; color:var(--muted); } .ds-tag--measured { color:var(--signal-dim); border-color:var(--signal-dim); } .ds-tag--partial { color:var(--amber-ink); border-color:var(--amber); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measurement Room",
+    "overview": "An acoustic measurement chamber turned into a presentation: warm-gray wedge foam as the field, charcoal instrument plates as the working surfaces, paper labels as the record. Nothing is decorative for its own sake; every line measures, connects or labels, and one phosphor signal is the only thing allowed to glow. The deck is light where the argument is read and dark where a reading is taken, so the page has the rhythm of a lab walkthrough rather than a slide carousel.",
+    "keyCharacteristics": [
+      "Warm-gray foam field, charcoal instrument plates, paper record surfaces.",
+      "One phosphor signal; calibration amber only as a second, marked channel.",
+      "Square corners, hairline rules, no shadows, no glass.",
+      "Condensed display caps, a workhorse grotesk for reading, mono for measurement.",
+      "Scroll-driven sequences instead of card grids."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Phosphor green marks live signal or measured state. It is never decoration, never a background wash, and never used to make something look important.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Light bands are the chamber field; dark bands are instrument plates. A dark band is a change of working surface, never a mood.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Legibility Rule",
+        "body": "Amber is a marker on charcoal. When it has to be read as text on paper, use Amber Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "Anything that is a measurement, identifier or state is mono and tabular. Prose is never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caps Rule",
+        "body": "Display caps are for station and step names only. Paragraphs are never set in caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Station Rule",
+        "body": "Each band carries one argument. A station that needs two screens earns them with a scroll-driven sequence, not with more text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Sticky Only When Earned Rule",
+        "body": "A sticky viewport is allowed only for a sequence the user advances; never to pin decoration.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Instrument Rule",
+        "body": "No box shadows, no glass, no blur, no bevels. Depth comes from value, rule weight and plate nesting.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one signal accent per screen and let ink and paper carry the rest.",
+      "Do print the scope, recording, method and collar beside every number.",
+      "Do use the wedge field as the chamber ground and reserve charcoal for measurement surfaces.",
+      "Do let the heading lead and the metadata follow it.",
+      "Do keep content visible by default; motion is an enhancement, never a gate.",
+      "Do keep the DSP walk on desktop and give mobile a readable static list."
+    ],
+    "donts": [
+      "Don't use violet, lavender or a multi-hue status palette.",
+      "Don't put a kicker or eyebrow above a heading.",
+      "Don't use rounded cards, pills, glass, blur or box shadows.",
+      "Don't use gradient text or glow as emphasis.",
+      "Don't set prose in monospace or paragraphs in display caps.",
+      "Don't animate every section with the same entrance.",
+      "Don't hide content behind scroll animation or reduced-motion branches."
+    ]
+  }
+}

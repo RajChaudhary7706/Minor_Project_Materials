@@ -1,0 +1,168 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "./motion";
+import { Open } from "./sections/Open";
+import { Problem } from "./sections/Problem";
+import { Architecture } from "./sections/Architecture";
+import { Dsp } from "./sections/Dsp";
+import { Ai } from "./sections/Ai";
+import { Knowledge } from "./sections/Knowledge";
+import { Evidence } from "./sections/Evidence";
+import { Limits } from "./sections/Limits";
+import { Close } from "./sections/Close";
+
+const STATIONS = [
+  { id: "open", num: "01", label: "Open" },
+  { id: "problem", num: "02", label: "Problem" },
+  { id: "architecture", num: "03", label: "Architecture" },
+  { id: "dsp", num: "04", label: "DSP" },
+  { id: "ai", num: "05", label: "AI" },
+  { id: "knowledge", num: "06", label: "Knowledge" },
+  { id: "evidence", num: "07", label: "Evidence" },
+  { id: "limits", num: "08", label: "Limits" },
+  { id: "close", num: "09", label: "Close" },
+];
+
+function SignalMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
+      <rect x="0.5" y="0.5" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1" />
+      <path d="M5 12 h2 l1.5 -4 2 8 2 -10 2 12 1.5 -6 1 -2 h2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function VivaDeck() {
+  const reduced = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const ticking = useRef(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      requestAnimationFrame(() => {
+        ticking.current = false;
+        const marker = window.innerHeight * 0.34;
+        let next = 0;
+        for (let i = 0; i < STATIONS.length; i += 1) {
+          const el = document.getElementById(STATIONS[i].id);
+          if (el && el.getBoundingClientRect().top <= marker) next = i;
+        }
+        setActive(next);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const goTo = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(STATIONS.length - 1, index));
+      const el = document.getElementById(STATIONS[clamped].id);
+      el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    },
+    [reduced]
+  );
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown") {
+        event.preventDefault();
+        goTo(active + 1);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        goTo(active - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goTo(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goTo(STATIONS.length - 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, goTo]);
+
+  return (
+    <div className="min-h-screen bg-[var(--foam-0)]">
+      <a
+        href="#open"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[var(--ink)] focus:px-3 focus:py-2 focus:font-mono focus:text-[11px] focus:text-[var(--paper)]"
+      >
+        Skip to content
+      </a>
+
+      <header className="plate fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 text-[var(--paper)]">
+            <SignalMark />
+            <span className="mono-label hidden truncate sm:inline">Conversation Intelligence</span>
+            <span className="mono-label sm:hidden">CI</span>
+          </div>
+
+          <nav aria-label="Presentation stations" className="ml-auto hidden min-w-0 items-center gap-0.5 lg:flex">
+            {STATIONS.map((station, index) => (
+              <button
+                key={station.id}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-current={index === active ? "true" : undefined}
+                className={`px-2 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.1em] transition-colors ${
+                  index === active
+                    ? "bg-[var(--paper)] text-[var(--ink)]"
+                    : "text-white/60 hover:text-white/85"
+                }`}
+              >
+                <span className="mr-1 opacity-60">{station.num}</span>
+                {station.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+            <span className="mono-label text-white/55">
+              {STATIONS[active].num} / {String(STATIONS.length).padStart(2, "0")}
+            </span>
+            <span className="mono-label hidden text-white/55 lg:inline">Viva · 10-20 min</span>
+          </div>
+        </div>
+        <div className="h-[2px] w-full bg-white/10" aria-hidden>
+          <div
+            className="h-full bg-[var(--signal)] transition-[width] duration-150"
+            style={{ width: `${progress * 100}%` }}
+          />
+        </div>
+      </header>
+
+      <main id="content">
+        <Open onBegin={() => goTo(1)} />
+        <Problem />
+        <Architecture />
+        <Dsp />
+        <Ai />
+        <Knowledge />
+        <Evidence />
+        <Limits />
+        <Close />
+      </main>
+    </div>
+  );
+}

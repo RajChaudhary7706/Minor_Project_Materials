@@ -2,7 +2,8 @@
 
 import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, Line, OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
+import { SceneHtml } from "./SceneHtml";
 import * as THREE from "three";
 
 const BRANCH_NODES_3D = [
@@ -59,7 +60,7 @@ export function BranchConstellation3DContent({
                 <dodecahedronGeometry args={[0.34, 0]} />
                 <meshStandardMaterial color={b.color} roughness={0.28} metalness={0.25} />
               </mesh>
-              <Html position={[0, 0.56, 0]} center distanceFactor={8}>
+              <SceneHtml position={[0, 0.56, 0]} center distanceFactor={8}>
                 <button
                   type="button"
                   onClick={() => onSelectBranch(b.id)}
@@ -71,7 +72,7 @@ export function BranchConstellation3DContent({
                 >
                   {b.label}
                 </button>
-              </Html>
+              </SceneHtml>
             </group>
           );
         })}
@@ -127,11 +128,11 @@ export function MixtureWaves3DContent({
           <ringGeometry args={[1.5, 2.7, 48]} />
           <meshBasicMaterial color="#CBD5E1" transparent opacity={0.65} side={THREE.DoubleSide} />
         </mesh>
-        <Html position={[0, 1.35, 0.7]} center distanceFactor={8}>
+        <SceneHtml position={[0, 1.35, 0.7]} center distanceFactor={8}>
           <span className="px-2 py-0.5 rounded bg-white/95 border border-sky-400 text-[10px] font-mono font-semibold text-sky-800 whitespace-nowrap shadow-sm">
             s₁[n] + s₂[n] + n[n]
           </span>
-        </Html>
+        </SceneHtml>
       </group>
       <OrbitControls enableZoom={false} enablePan={false} />
     </>
@@ -199,7 +200,7 @@ export function ArchitectureFlow3DContent({
               <boxGeometry args={[0.7, 0.7, 0.7]} />
               <meshStandardMaterial color={p.color} roughness={0.25} metalness={0.25} />
             </mesh>
-            <Html position={[0, 0.68, 0]} center distanceFactor={8}>
+            <SceneHtml position={[0, 0.68, 0]} center distanceFactor={8}>
               <button
                 type="button"
                 onClick={() => onSelectNode(p.id)}
@@ -211,7 +212,7 @@ export function ArchitectureFlow3DContent({
               >
                 {p.label}
               </button>
-            </Html>
+            </SceneHtml>
           </group>
         );
       })}
@@ -266,7 +267,7 @@ export function InterfaceStack3DContent({
                   opacity={active ? 0.92 : 0.58}
                 />
               </mesh>
-              <Html position={[0, 0, 1.05]} center distanceFactor={8}>
+              <SceneHtml position={[0, 0, 1.05]} center distanceFactor={8}>
                 <button
                   type="button"
                   onClick={() => onSelectTab(layer.id)}
@@ -278,7 +279,7 @@ export function InterfaceStack3DContent({
                 >
                   {layer.label}
                 </button>
-              </Html>
+              </SceneHtml>
             </group>
           );
         })}
@@ -323,22 +324,22 @@ export function VerificationRing3DContent({
         <meshStandardMaterial color="#6D28D9" roughness={0.3} />
       </mesh>
 
-      <Html position={[0, 0, 0]} center distanceFactor={8}>
+      <SceneHtml position={[0, 0, 0]} center distanceFactor={8}>
         <div className="px-3 py-1.5 rounded-xl bg-white/95 border border-emerald-400 text-center font-mono shadow-sm pointer-events-none">
           <div className="text-sm font-bold text-emerald-700">460 / 468</div>
           <div className="text-[9px] text-slate-600">PYTEST PASSES</div>
         </div>
-      </Html>
-      <Html position={[-1.4, 1.5, 0]} center distanceFactor={8}>
+      </SceneHtml>
+      <SceneHtml position={[-1.4, 1.5, 0]} center distanceFactor={8}>
         <span className="px-2 py-0.5 rounded bg-white/95 border border-sky-400 text-[10px] font-mono font-semibold text-sky-800 whitespace-nowrap shadow-sm">
           241 Py Compiled
         </span>
-      </Html>
-      <Html position={[1.4, -1.4, 0]} center distanceFactor={8}>
+      </SceneHtml>
+      <SceneHtml position={[1.4, -1.4, 0]} center distanceFactor={8}>
         <span className="px-2 py-0.5 rounded bg-white/95 border border-amber-400 text-[10px] font-mono font-semibold text-amber-800 whitespace-nowrap shadow-sm">
           13 Routes · HTTP 200
         </span>
-      </Html>
+      </SceneHtml>
       <OrbitControls enableZoom={false} enablePan={false} />
     </>
   );

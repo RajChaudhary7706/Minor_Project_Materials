@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import "@fontsource/space-grotesk/400.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
+import "@fontsource/archivo/400.css";
+import "@fontsource/archivo/500.css";
+import "@fontsource/archivo/600.css";
+import "@fontsource/barlow-condensed/500.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title:
-    "Multi-Speaker Conversation Intelligence | Minor Project Presentation",
+  title: "Multi-Speaker Conversation Intelligence | Minor Project Viva",
   description:
-    "Interactive 3D academic project presentation for Multi-Speaker Conversation Intelligence: DSP preprocessing, speaker diarization, STT, identity verification, knowledge graph memory, and evidence-linked RAG.",
+    "Viva presentation for Multi-Speaker Conversation Intelligence: DSP conditioning, speaker diarization, a six-stage AI pipeline, an evidence-linked knowledge graph, and measured results.",
 };
 
 export default function RootLayout({
@@ -26,9 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-sky-200 selection:text-sky-900">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

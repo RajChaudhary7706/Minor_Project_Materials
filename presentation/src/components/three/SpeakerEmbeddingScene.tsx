@@ -2,7 +2,8 @@
 
 import React, { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, Line, OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
+import { SceneHtml } from "./SceneHtml";
 import * as THREE from "three";
 import { TIMELINE_SEGMENTS_3D, TimelineSegment3D } from "@/data/sceneData";
 
@@ -75,21 +76,21 @@ export function SpeakerEmbeddingContent({
           );
         })}
 
-        <Html position={[-1.4, 1.55, 0.2]} center distanceFactor={7}>
+        <SceneHtml position={[-1.4, 1.55, 0.2]} center distanceFactor={7}>
           <span className="px-2 py-0.5 rounded bg-white/95 border border-sky-400 text-[10px] font-mono font-semibold text-sky-800 whitespace-nowrap shadow-sm">
             SPEAKER_00 {regime === "tight" ? "(Over-split)" : ""}
           </span>
-        </Html>
-        <Html position={[1.4, 1.45, -0.3]} center distanceFactor={7}>
+        </SceneHtml>
+        <SceneHtml position={[1.4, 1.45, -0.3]} center distanceFactor={7}>
           <span className="px-2 py-0.5 rounded bg-white/95 border border-violet-400 text-[10px] font-mono font-semibold text-violet-800 whitespace-nowrap shadow-sm">
             SPEAKER_01
           </span>
-        </Html>
-        <Html position={[0.5, -1.65, 0.8]} center distanceFactor={7}>
+        </SceneHtml>
+        <SceneHtml position={[0.5, -1.65, 0.8]} center distanceFactor={7}>
           <span className="px-2 py-0.5 rounded bg-white/95 border border-blue-400 text-[10px] font-mono font-semibold text-blue-800 whitespace-nowrap shadow-sm">
             {regime === "loose" ? "Over-merged → SPEAKER_01" : "SPEAKER_02"}
           </span>
-        </Html>
+        </SceneHtml>
       </group>
 
       <OrbitControls enableZoom={false} enablePan={false} />
@@ -135,20 +136,20 @@ export function SpeakerTimeline3DContent({
               transparent
               lineWidth={1.2}
             />
-            <Html position={[-3.35, trackY[spk], 0]} center distanceFactor={8}>
+            <SceneHtml position={[-3.35, trackY[spk], 0]} center distanceFactor={8}>
               <span className="px-1.5 py-0.5 rounded bg-white/90 border border-slate-300 text-[9px] font-mono font-semibold text-slate-700 whitespace-nowrap">
                 {spk}
               </span>
-            </Html>
+            </SceneHtml>
           </group>
         ))}
 
-        <Html position={[-2.7, -1.65, 0]} center distanceFactor={8}>
+        <SceneHtml position={[-2.7, -1.65, 0]} center distanceFactor={8}>
           <span className="text-[10px] font-mono font-semibold text-slate-600">t_start</span>
-        </Html>
-        <Html position={[2.7, -1.65, 0]} center distanceFactor={8}>
+        </SceneHtml>
+        <SceneHtml position={[2.7, -1.65, 0]} center distanceFactor={8}>
           <span className="text-[10px] font-mono font-semibold text-slate-600">t_end</span>
-        </Html>
+        </SceneHtml>
 
         {TIMELINE_SEGMENTS_3D.map((seg) => {
           const x1 = ratioToX(seg.startRatio);
