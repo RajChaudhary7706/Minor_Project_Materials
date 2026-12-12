@@ -90,7 +90,7 @@ const STATUS_STYLE: Record<string, { label: string; tone: string }> = {
   },
   "Experimental / Partial": {
     label: "PARTIAL",
-    tone: "text-[var(--steel-ink)] border-[var(--steel)]",
+    tone: "text-[var(--amber-ink)] border-[var(--amber)]",
   },
   "Proposed Architecture": {
     label: "PROPOSED",

@@ -75,13 +75,13 @@ export function Limits() {
             </ul>
           </div>
           <div data-reveal>
-            <p className="mono-label mb-3 flex items-center gap-2 text-[var(--steel-soft)]">
-              <span className="inline-block h-1.5 w-1.5 border border-[var(--steel-soft)]" aria-hidden /> Open
+            <p className="mono-label mb-3 flex items-center gap-2 text-[var(--amber-soft)]">
+              <span className="inline-block h-1.5 w-1.5 border border-[var(--amber-soft)]" aria-hidden /> Open
             </p>
             <ul className="border-t border-white/20">
               {OPEN.map((item) => (
                 <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-[13.5px] leading-snug text-white/60">
-                  <span aria-hidden className="text-[var(--steel-soft)]">–</span>
+                  <span aria-hidden className="text-[var(--amber-soft)]">–</span>
                   {item}
                 </li>
               ))}

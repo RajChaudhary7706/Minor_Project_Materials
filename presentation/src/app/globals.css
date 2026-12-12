@@ -3,33 +3,50 @@
 @tailwind utilities;
 
 :root {
-  --ink: #111c3a;
-  --ink-2: #263252;
-  --muted: #55617a;
-  --rule: rgba(17, 28, 58, 0.16);
-  --rule-strong: rgba(17, 28, 58, 0.34);
+  --ink: #14161a;
+  --ink-2: #2a2d31;
+  --muted: #5c5f63;
+  --rule: rgba(20, 22, 26, 0.16);
+  --rule-strong: rgba(20, 22, 26, 0.34);
 
-  --foam-0: #e4e3e8;
-  --foam-1: #d6d7de;
-  --foam-2: #c3c6d1;
-  --paper: #f2f3f6;
-  --paper-2: #e7e9ef;
+  --foam-0: #dedad1;
+  --foam-1: #d2cdc3;
+  --foam-2: #c3beb4;
+  --paper: #f4f1ea;
+  --paper-2: #eae5da;
   --band-member: #939bbd;
 
-  --chamber-0: #0b1538;
-  --chamber-1: #101e4a;
-  --chamber-2: #15256d;
-  --chamber-3: #21357f;
+  --chamber-0: #0e0f10;
+  --chamber-1: #16181a;
+  --chamber-2: #222528;
+  --chamber-3: #2f3337;
 
-  --signal: #78be72;
-  --signal-dim: #3c6e3a;
-  --steel: #3e698d;
-  --steel-ink: #274b66;
-  --steel-soft: #b6c7d5;
+  --signal: #3fbf93;
+  --signal-dim: #1f6b52;
+  --amber: #d99a2b;
+  --amber-ink: #7a4f0d;
+  --amber-soft: #f0c46b;
 
   --font-display: "Barlow Condensed", "Archivo", system-ui, sans-serif;
   --font-sans: "Archivo", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* The entry page keeps the institute navy from the college template;
+   everything after it uses the warm measurement palette above. */
+#open {
+  --ink: #111c3a;
+  --ink-2: #263252;
+  --paper: #f2f3f6;
+  --chamber-0: #0b1538;
+  --chamber-1: #101e4a;
+  --chamber-2: #15256d;
+  --chamber-3: #21357f;
+  --signal: #78be72;
+  --signal-dim: #3c6e3a;
+  --amber: #3e698d;
+  --amber-ink: #274b66;
+  --amber-soft: #b6c7d5;
 }
 
 * {

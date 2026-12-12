@@ -7,7 +7,7 @@
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#111C3A",
+        "canonical": "#14161A",
         "tonalRamp": [
           "#24272e",
           "#3c424d",
@@ -22,7 +22,7 @@
       "muted": {
         "role": "neutral",
         "displayName": "Muted Graphite",
-        "canonical": "#55617A",
+        "canonical": "#5C5F63",
         "tonalRamp": [
           "#27292a",
           "#424447",
@@ -37,7 +37,7 @@
       "foam": {
         "role": "neutral",
         "displayName": "Wedge Foam",
-        "canonical": "#E4E3E8",
+        "canonical": "#DEDAD1",
         "tonalRamp": [
           "#2e2b24",
           "#504939",
@@ -52,7 +52,7 @@
       "paper": {
         "role": "neutral",
         "displayName": "Record Paper",
-        "canonical": "#F2F3F6",
+        "canonical": "#F4F1EA",
         "tonalRamp": [
           "#2e2b24",
           "#514938",
@@ -67,7 +67,7 @@
       "chamber": {
         "role": "neutral",
         "displayName": "Instrument Charcoal",
-        "canonical": "#15256D",
+        "canonical": "#222528",
         "tonalRamp": [
           "#25292c",
           "#3f444a",
@@ -82,7 +82,7 @@
       "chamber-deep": {
         "role": "neutral",
         "displayName": "Chamber Black",
-        "canonical": "#0B1538",
+        "canonical": "#0E0F10",
         "tonalRamp": [
           "#26292c",
           "#404449",
@@ -97,7 +97,7 @@
       "signal": {
         "role": "primary",
         "displayName": "Signal Phosphor",
-        "canonical": "#78BE72",
+        "canonical": "#3FBF93",
         "tonalRamp": [
           "#242e2a",
           "#385148",
@@ -112,7 +112,7 @@
       "signal-deep": {
         "role": "primary",
         "displayName": "Deep Signal",
-        "canonical": "#3C6E3A",
+        "canonical": "#1F6B52",
         "tonalRamp": [
           "#242e2a",
           "#385149",
@@ -124,10 +124,10 @@
           "#e8edeb"
         ]
       },
-      "institute-steel": {
+      "calibration-amber": {
         "role": "secondary",
-        "displayName": "Institute Steel",
-        "canonical": "#3E698D",
+        "displayName": "Calibration Amber",
+        "canonical": "#D99A2B",
         "tonalRamp": [
           "#2e2a24",
           "#514838",
@@ -139,10 +139,10 @@
           "#edebe8"
         ]
       },
-      "steel-ink": {
+      "amber-ink": {
         "role": "secondary",
-        "displayName": "Steel Ink",
-        "canonical": "#274B66",
+        "displayName": "Amber Ink",
+        "canonical": "#7A4F0D",
         "tonalRamp": [
           "#2e2a24",
           "#514738",
@@ -247,7 +247,7 @@
       "kind": "chip",
       "description": "A one-word implementation state: measured, partial, proposed or future.",
       "html": "<span class=\"ds-tag ds-tag--measured\">Measured</span>",
-      "css": ".ds-tag { display:inline-flex; align-items:center; padding:2px 6px; border:1px solid var(--rule-strong); font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; border-radius:0; color:var(--muted); } .ds-tag--measured { color:var(--signal-dim); border-color:var(--signal-dim); } .ds-tag--partial { color:var(--steel-ink); border-color:var(--amber); }"
+      "css": ".ds-tag { display:inline-flex; align-items:center; padding:2px 6px; border:1px solid var(--rule-strong); font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; border-radius:0; color:var(--muted); } .ds-tag--measured { color:var(--signal-dim); border-color:var(--signal-dim); } .ds-tag--partial { color:var(--amber-ink); border-color:var(--amber); }"
     }
   ],
   "narrative": {
@@ -255,7 +255,7 @@
     "overview": "An acoustic measurement chamber turned into a presentation: warm-gray wedge foam as the field, charcoal instrument plates as the working surfaces, paper labels as the record. Nothing is decorative for its own sake; every line measures, connects or labels, and one phosphor signal is the only thing allowed to glow. The deck is light where the argument is read and dark where a reading is taken, so the page has the rhythm of a lab walkthrough rather than a slide carousel.",
     "keyCharacteristics": [
       "Warm-gray foam field, charcoal instrument plates, paper record surfaces.",
-      "One phosphor signal; institute steel only as a second, marked channel.",
+      "One phosphor signal; calibration amber only as a second, marked channel.",
       "Square corners, hairline rules, no shadows, no glass.",
       "Condensed display caps, a workhorse grotesk for reading, mono for measurement.",
       "Scroll-driven sequences instead of card grids."
@@ -272,8 +272,8 @@
         "section": "colors"
       },
       {
-        "name": "The Steel Legibility Rule",
-        "body": "Steel is a marker on charcoal. When it has to be read as text on paper, use Steel Ink.",
+        "name": "The Amber Legibility Rule",
+        "body": "Amber is a marker on charcoal. When it has to be read as text on paper, use Amber Ink.",
         "section": "colors"
       },
       {

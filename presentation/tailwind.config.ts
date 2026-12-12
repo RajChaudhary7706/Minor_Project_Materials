@@ -9,16 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111C3A",
-        foam: "#E4E3E8",
-        paper: "#F2F3F6",
-        signal: "#78BE72",
-        steel: "#3E698D",
+        ink: "#14161A",
+        foam: "#DEDAD1",
+        paper: "#F4F1EA",
+        signal: "#3FBF93",
+        amber: "#D99A2B",
         chamber: {
-          0: "#0B1538",
-          1: "#101E4A",
-          2: "#15256D",
-          3: "#21357F",
+          0: "#0E0F10",
+          1: "#16181A",
+          2: "#222528",
+          3: "#2F3337",
         },
       },
       fontFamily: {

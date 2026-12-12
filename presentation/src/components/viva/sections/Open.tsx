@@ -78,7 +78,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
           </span>
         </h1>
         <p
-          className="mx-auto mt-4 max-w-[96ch] text-[clamp(0.78rem,1.15vw,0.95rem)] leading-relaxed text-[var(--steel-soft)]"
+          className="mx-auto mt-4 max-w-[96ch] text-[clamp(0.78rem,1.15vw,0.95rem)] leading-relaxed text-[var(--amber-soft)]"
           data-entry-panel
         >
           Integrated DSP Diarization, 6-Layer AI Extraction &amp; Evidence-Linked RAG

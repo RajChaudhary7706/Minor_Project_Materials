@@ -2,21 +2,21 @@
 name: Multi-Speaker Conversation Intelligence
 description: A viva walkthrough of a speaker-aware meeting intelligence system, set in a measurement chamber.
 colors:
-  ink: "#111C3A"
-  ink-2: "#263252"
-  muted: "#55617A"
-  foam: "#E4E3E8"
-  foam-deep: "#C3C6D1"
-  paper: "#F2F3F6"
-  paper-2: "#E7E9EF"
-  chamber: "#15256D"
-  chamber-mid: "#101E4A"
-  chamber-deep: "#0B1538"
-  signal: "#78BE72"
-  signal-deep: "#3C6E3A"
-  institute-steel: "#3E698D"
-  steel-ink: "#274B66"
-  steel-soft: "#B6C7D5"
+  ink: "#14161A"
+  ink-2: "#2A2D31"
+  muted: "#5C5F63"
+  foam: "#DEDAD1"
+  foam-deep: "#C3BEB4"
+  paper: "#F4F1EA"
+  paper-2: "#EAE5DA"
+  chamber: "#222528"
+  chamber-mid: "#16181A"
+  chamber-deep: "#0E0F10"
+  signal: "#3FBF93"
+  signal-deep: "#1F6B52"
+  calibration-amber: "#D99A2B"
+  amber-ink: "#7A4F0D"
+  amber-soft: "#F0C46B"
 typography:
   display:
     fontFamily: "Barlow Condensed, Archivo, system-ui, sans-serif"
@@ -89,38 +89,40 @@ Density is uneven by design. A station can be a single sentence over a formula, 
 
 **Key Characteristics:**
 - Warm-gray foam field, charcoal instrument plates, paper record surfaces.
-- One phosphor signal; institute steel only as a second, marked channel.
+- One phosphor signal; calibration amber only as a second, marked channel.
 - Square corners, hairline rules, no shadows, no glass.
 - Condensed display caps, a workhorse grotesk for reading, mono for measurement.
 - Scroll-driven sequences instead of card grids.
 
 ## Colors
 
-A restrained instrument palette: two warm neutrals, one near-black, one signal green, one institute steel.
+A restrained instrument palette: two warm neutrals, one near-black, one signal green, one calibration amber.
+
+**The Entry Exception Rule.** Station 01 (the entry page) keeps the institute navy from the college template (`#open` in `globals.css`: navy `#15256D`, periwinkle band `#939BBD`, steel `#3E698D`, soft `#B6C7D5`). Every station after it uses the warm palette below.
 
 ### Primary
-- **Signal Phosphor** (#78BE72): live signal, measured values, active states and the one accent on dark plates. It appears only where something is actually happening.
-- **Deep Signal** (#3C6E3A): signal text on light surfaces, where the phosphor is too light to read.
+- **Signal Phosphor** (#3FBF93): live signal, measured values, active states and the one accent on dark plates. It appears only where something is actually happening.
+- **Deep Signal** (#1F6B52): signal text on light surfaces, where the phosphor is too light to read.
 
 ### Secondary
-- **Institute Steel** (#3E698D): the playhead, overlap markers, and the second data channel on instrument plates.
-- **Steel Ink** (#274B66): amber used as text on paper, darkened to hold contrast.
-- **Steel Soft** (#B6C7D5): scope and caveat text on charcoal.
+- **Calibration Amber** (#D99A2B): the playhead, overlap markers, and the second data channel on instrument plates.
+- **Amber Ink** (#7A4F0D): amber used as text on paper, darkened to hold contrast.
+- **Amber Soft** (#F0C46B): scope and caveat text on charcoal.
 
 ### Neutral
-- **Instrument Charcoal** (#15256D): the primary dark plate.
-- **Chamber Black** (#0B1538): the deepest ground and button fill.
-- **Wedge Gray** (#E4E3E8): the light section field, drawn from the foam motif.
-- **Paper** (#F2F3F6): record surfaces, detail panels, light section ground.
-- **Ink** (#111C3A): primary text and hairlines.
-- **Muted** (#55617A): secondary text on light surfaces.
+- **Instrument Charcoal** (#222528): the primary dark plate.
+- **Chamber Black** (#0E0F10): the deepest ground and button fill.
+- **Wedge Gray** (#DEDAD1): the light section field, drawn from the foam motif.
+- **Paper** (#F4F1EA): record surfaces, detail panels, light section ground.
+- **Ink** (#14161A): primary text and hairlines.
+- **Muted** (#5C5F63): secondary text on light surfaces.
 
 ### Named Rules
 **The One Signal Rule.** Phosphor green marks live signal or measured state. It is never decoration, never a background wash, and never used to make something look important.
 
 **The Two Grounds Rule.** Light bands are the chamber field; dark bands are instrument plates. A dark band is a change of working surface, never a mood.
 
-**The Steel Legibility Rule.** Steel is a marker on charcoal. When it has to be read as text on paper, use Steel Ink.
+**The Amber Legibility Rule.** Amber is a marker on charcoal. When it has to be read as text on paper, use Amber Ink.
 
 ## Typography
 
@@ -192,7 +194,7 @@ Everything is square: 0 radius on buttons, plates, tags, tracks and chart marks.
 
 ### Status Tag
 - **Style:** 1px border, mono 9px uppercase, 0.14em tracking, square.
-- **States:** measured/implemented in deep signal; partial in steel ink with an amber border; proposed/future in muted with a neutral border.
+- **States:** measured/implemented in deep signal; partial in amber ink with an amber border; proposed/future in muted with a neutral border.
 
 ### Stage Tick
 - **Style:** 44px tall, 18-22px wide, a bottom-anchored bar whose height encodes position in the DSP walk. Active is phosphor over deep signal; past is ink; future is a hairline.
