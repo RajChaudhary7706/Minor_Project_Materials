@@ -36,6 +36,7 @@ function SignalMark() {
 export function VivaDeck() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [showChrome, setShowChrome] = useState(false);
   const [progress, setProgress] = useState(0);
   const ticking = useRef(false);
 
@@ -52,6 +53,8 @@ export function VivaDeck() {
           if (el && el.getBoundingClientRect().top <= marker) next = i;
         }
         setActive(next);
+        const openEl = document.getElementById("open");
+        setShowChrome(openEl ? openEl.getBoundingClientRect().bottom <= 72 : true);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       });
@@ -110,7 +113,8 @@ export function VivaDeck() {
         Skip to content
       </a>
 
-      <header className="plate fixed inset-x-0 top-0 z-50">
+      {showChrome && (
+        <header className="plate chrome-in fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 text-[var(--paper)]">
             <SignalMark />
@@ -150,7 +154,8 @@ export function VivaDeck() {
             style={{ width: `${progress * 100}%` }}
           />
         </div>
-      </header>
+        </header>
+      )}
 
       <main id="content">
         <Open onBegin={() => goTo(1)} />

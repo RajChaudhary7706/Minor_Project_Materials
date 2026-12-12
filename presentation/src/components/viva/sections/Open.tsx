@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { useReducedMotion } from "../motion";
+import { registerGsap, useReducedMotion } from "../motion";
 
 const TEAM = ["Prithviraj Singh Chauhan", "Madhv Joshi", "Raj Chaudhary"];
 
@@ -12,6 +12,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
 
   useEffect(() => {
     if (reduced || !root.current) return;
+    registerGsap();
     const context = gsap.context(() => {
       gsap.from("[data-entry-line]", {
         yPercent: 110,
@@ -27,6 +28,23 @@ export function Open({ onBegin }: { onBegin: () => void }) {
         ease: "expo.out",
         delay: 0.25,
       });
+
+      // Exit transition: as the entry leaves, its layers separate. The title
+      // is foreground and exits fast; the bands lag behind it, so the page
+      // hands over to the presentation in layers instead of hard-scrolling.
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.5,
+          },
+        })
+        .to('[data-exit="slow"]', { y: -36 }, 0)
+        .to('[data-exit="mid"]', { y: -80, opacity: 0.35 }, 0)
+        .to('[data-exit="fast"]', { y: -150, opacity: 0 }, 0);
       gsap.from("[data-entry-mark]", {
         scale: 0.85,
         opacity: 0,
@@ -45,8 +63,9 @@ export function Open({ onBegin }: { onBegin: () => void }) {
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--paper)]"
     >
       {/* Title band */}
-      <div className="relative flex flex-1 flex-col justify-center bg-[var(--chamber-2)] px-5 pb-10 pt-24 text-center text-[var(--paper)] sm:px-8 sm:pb-14 sm:pt-28">
-        <h1 className="mx-auto max-w-[42ch] font-sans text-[clamp(1.7rem,4.2vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.01em]">
+      <div className="relative flex flex-1 flex-col justify-center bg-[var(--chamber-2)] px-5 pb-10 pt-10 text-center text-[var(--paper)] sm:px-8 sm:pb-14 sm:pt-12">
+        <div data-exit="fast">
+          <h1 className="mx-auto max-w-[42ch] font-sans text-[clamp(1.7rem,4.2vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.01em]">
           <span className="block overflow-hidden">
             <span className="block" data-entry-line>
               Multi-Speaker Conversation Intelligence:
@@ -68,10 +87,11 @@ export function Open({ onBegin }: { onBegin: () => void }) {
           </span>
           Branch: integrate/unified-pipeline
         </p>
+        </div>
       </div>
 
       {/* Members band */}
-      <div className="bg-[var(--band-member)] px-5 py-4 text-[var(--ink)] sm:px-8 sm:py-5">
+      <div data-exit="slow" className="relative z-10 bg-[var(--band-member)] px-5 py-4 text-[var(--ink)] sm:px-8 sm:py-5">
         <div className="mx-auto grid w-full max-w-[1280px] gap-4 sm:grid-cols-2 sm:gap-8">
           <div className="flex gap-4" data-entry-panel>
             <p className="shrink-0 text-[14px] font-semibold leading-snug sm:text-[15px]">
@@ -98,7 +118,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
       </div>
 
       {/* Institute band */}
-      <div className="bg-[var(--paper)] px-5 py-5 text-[var(--ink)] sm:px-8 sm:py-7">
+      <div data-exit="mid" className="bg-[var(--paper)] px-5 py-5 text-[var(--ink)] sm:px-8 sm:py-7">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-4">
           <div className="flex min-w-0 items-center gap-4 sm:gap-5" data-entry-panel>
             <div data-entry-mark className="shrink-0">
@@ -129,7 +149,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
       </div>
 
       {/* Footer strip */}
-      <div className="mt-auto bg-[var(--chamber-2)] px-5 py-2.5 text-center text-[var(--paper)] sm:px-8">
+      <div data-exit="slow" className="relative z-10 mt-auto bg-[var(--chamber-2)] px-5 py-2.5 text-center text-[var(--paper)] sm:px-8">
         <p className="text-[11px] tracking-wide sm:text-[12px]">
           International Institute of Information Technology, Naya Raipur
         </p>
