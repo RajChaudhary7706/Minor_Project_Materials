@@ -36,7 +36,7 @@ export function Problem() {
     <section
       id="problem"
       ref={root}
-      className="border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 py-20 sm:px-8 sm:py-28"
+      className="wedge-pattern border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <StationHeader

@@ -258,7 +258,7 @@ export function Dsp() {
     <section
       id="dsp"
       ref={root}
-      className="border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 pb-16 pt-20 sm:px-8 sm:pt-28"
+      className="wedge-pattern border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 pb-16 pt-20 sm:px-8 sm:pt-28"
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <StationHeader
