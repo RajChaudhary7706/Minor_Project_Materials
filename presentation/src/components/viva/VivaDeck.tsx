@@ -77,6 +77,88 @@ export function VivaDeck() {
     [reduced]
   );
 
+  // Magnetic snapping between stations: when scrolling settles near a
+  // station boundary, pull exactly onto it. The long Architecture/DSP
+  // walks are left alone in their interiors so their scrub still works.
+  useEffect(() => {
+    if (reduced) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
+    let timer: number | undefined;
+    let snapping = false;
+
+    const stationTop = (id: string) => {
+      const el = document.getElementById(id);
+      return el ? window.scrollY + el.getBoundingClientRect().top : null;
+    };
+
+    const inWalkInterior = (y: number) => {
+      for (const id of ["architecture", "dsp"] as const) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = window.scrollY + el.getBoundingClientRect().top;
+        const bottom = top + el.offsetHeight;
+        if (y > top + 140 && y < bottom - 140) return true;
+      }
+      return false;
+    };
+
+    const settle = () => {
+      const y = window.scrollY;
+      const targets = STATIONS.map((s) => stationTop(s.id)).filter(
+        (t): t is number => t !== null
+      );
+      let best: number | null = null;
+      let bestDist = Infinity;
+      for (const t of targets) {
+        const d = Math.abs(t - y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = t;
+        }
+      }
+      if (bestDist <= 6) {
+        snapping = false;
+        return;
+      }
+      // Inside a walk, only the exit edge may snap: settling just before the
+      // next station still pulls onto it, but the walk interior is untouched.
+      const atWalkExit =
+        best !== null &&
+        (["architecture", "dsp"] as const).some((id) => {
+          const el = document.getElementById(id);
+          if (!el) return false;
+          const top = window.scrollY + el.getBoundingClientRect().top;
+          const bottom = top + el.offsetHeight;
+          return (
+            y > top + 140 &&
+            y < bottom &&
+            best >= bottom - 2 &&
+            bottom - y <= window.innerHeight * 0.38
+          );
+        });
+      if (snapping || (inWalkInterior(y) && !atWalkExit)) return;
+      if (best !== null && bestDist <= window.innerHeight * 0.38) {
+        snapping = true;
+        window.scrollTo({ top: best, behavior: "smooth" });
+        window.setTimeout(() => {
+          snapping = false;
+        }, 1400);
+      }
+    };
+
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 160);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [reduced]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
