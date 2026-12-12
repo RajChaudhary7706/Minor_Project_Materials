@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useStationReveal,
 } from "../motion";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { StationHeader, StatusTag } from "../ui";
 
@@ -15,19 +16,70 @@ type FlowStep = {
   area: "A" | "B" | "C" | "D" | "E";
   label: string;
   line: string;
+  points: string[];
 };
 
 const FLOW: FlowStep[] = [
-  { area: "A", label: "Capture", line: "Meeting audio, a transcript, or a Google Meet artifact enters unchanged." },
-  { area: "B", label: "Condition", line: "Mono, 16 kHz, DC removed, peak-normalised, anti-aliased on downsample." },
-  { area: "B", label: "Diarize", line: "VAD, speaker embeddings, complete-linkage clustering, overlap flags." },
-  { area: "C", label: "Transcribe", line: "Timestamped clips become speaker-attributed utterances." },
-  { area: "C", label: "Verify", line: "A name is assigned only from evidence, never from a stray mention." },
-  { area: "C", label: "Extract", line: "Facts, decisions, action items, owners, deadlines, stances." },
-  { area: "C", label: "Remember", line: "NOVEL, REINFORCE, SUPERSEDE, CONTRADICT, ELABORATE, with an audit log." },
-  { area: "C", label: "Summarise", line: "Session summary plus a rolling project summary." },
-  { area: "D", label: "Retrieve", line: "Similarity × recency × status, then edge traversal." },
-  { area: "E", label: "Answer", line: "Grounded answer with verbatim citations, or an explicit not-found." },
+  {
+    area: "A",
+    label: "Capture",
+    line: "Meeting audio, a transcript, or a Google Meet artifact enters unchanged.",
+    points: ["Raw WAV/media, Meet artifact, or text/JSON transcript", "Original recording preserved alongside processing copies"],
+  },
+  {
+    area: "B",
+    label: "Condition",
+    line: "Mono, 16 kHz, DC removed, peak-normalised, anti-aliased on downsample.",
+    points: ["DC offset removed; peak normalised to 0.95", "Anti-aliased polyphase resampling — normalising is not denoising"],
+  },
+  {
+    area: "B",
+    label: "Diarize",
+    line: "VAD, speaker embeddings, complete-linkage clustering, overlap flags.",
+    points: ["192-D/512-D embeddings, cosine-distance clustering", "Overlap kept as explicit uncertainty, never hidden"],
+  },
+  {
+    area: "C",
+    label: "Transcribe",
+    line: "Timestamped clips become speaker-attributed utterances.",
+    points: ["Whisper / Faster-Whisper or mock STT by provider", "Adjacent same-speaker turns stitched, timestamps kept"],
+  },
+  {
+    area: "C",
+    label: "Verify",
+    line: "A name is assigned only from evidence, never from a stray mention.",
+    points: ["Self-introductions, vocatives and profiles checked", "Unresolved labels stay anonymous (SPEAKER_00…)"],
+  },
+  {
+    area: "C",
+    label: "Extract",
+    line: "Facts, decisions, action items, owners, deadlines, stances.",
+    points: ["Typed content units with owner/deadline where supported", "Every unit carries its verbatim source utterance"],
+  },
+  {
+    area: "C",
+    label: "Remember",
+    line: "NOVEL, REINFORCE, SUPERSEDE, CONTRADICT, ELABORATE, with an audit log.",
+    points: ["New units classified against existing knowledge", "Immutable change_log records every update"],
+  },
+  {
+    area: "C",
+    label: "Summarise",
+    line: "Session summary plus a rolling project summary.",
+    points: ["Session: participants, decisions, open questions", "Project: status, milestones and open tasks, source-linked"],
+  },
+  {
+    area: "D",
+    label: "Retrieve",
+    line: "Similarity × recency × status, then edge traversal.",
+    points: ["Superseded records down-weighted (0.3), retracted dropped", "Edges followed to the decision that replaced another"],
+  },
+  {
+    area: "E",
+    label: "Answer",
+    line: "Grounded answer with verbatim citations, or an explicit not-found.",
+    points: ["Answer composed only from retrieved evidence", "No supporting evidence → explicit not-found, no guessing"],
+  },
 ];
 
 const AREA_NAME: Record<FlowStep["area"], string> = {
@@ -49,26 +101,38 @@ const SHORT_NODE: Record<string, string> = {
 function StepDetail({ active }: { active: number }) {
   const step = FLOW[active];
   return (
-    <div className="plate relative overflow-hidden p-5 sm:p-7">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h3 className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-none text-[var(--paper)]">
-          {step.label}
-        </h3>
-        <div className="flex items-center gap-3 pt-2">
-          <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--amber)]">
+    <div className="plate relative overflow-hidden p-4 sm:p-5">
+      <div className="grid items-start gap-x-6 gap-y-2 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="display text-[clamp(1.6rem,3vw,2.4rem)] leading-none text-[var(--paper)]">
+              {step.label}
+            </h3>
+            <span className="mono-readout text-[11px] text-[var(--signal)]">
+              {String(active + 1).padStart(2, "0")} / {FLOW.length}
+            </span>
+          </div>
+          <p className="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[var(--amber)]">
             AREA {step.area} · {AREA_NAME[step.area].toUpperCase()}
-          </span>
-          <span className="mono-readout text-[12px] text-[var(--signal)]">
-            {String(active + 1).padStart(2, "0")} / {FLOW.length}
-          </span>
+          </p>
+        </div>
+        <div>
+          <p className="text-[13.5px] leading-relaxed text-white/80">{step.line}</p>
+          <ul className="mt-1.5 space-y-1">
+            {step.points.map((point) => (
+              <li
+                key={point}
+                className="flex gap-2 text-[12px] leading-snug text-white/65"
+              >
+                <span aria-hidden className="text-[var(--signal)]">
+                  +
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <p className="mt-3 min-h-[3.2em] max-w-[58ch] text-[15px] leading-relaxed text-white/75">
-        {step.line}
-      </p>
-      <p className="mono-label mt-2 text-white/45">
-        {step.area}·{String(active + 1).padStart(2, "0")} — step {active + 1} of {FLOW.length}
-      </p>
     </div>
   );
 }
@@ -155,17 +219,27 @@ function StepRail({
   );
 }
 
+const HEADER = {
+  index: "03",
+  label: "Architecture",
+  title: "Five areas, one signal",
+  lede: "The system is decoupled at two contracts, so the acoustic engine, the language pipeline and the knowledge store can be tested and replaced independently.",
+};
+
 export function Architecture() {
   const reduced = useReducedMotion();
   const desktop = useMediaQuery("(min-width: 1024px)");
   const root = useRef<HTMLElement>(null);
   const walkRef = useRef<HTMLDivElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const prevActive = useRef(0);
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [selectedNode, setSelectedNode] = useState(ARCHITECTURE_NODES[1].id);
   useStationReveal(root, reduced);
 
   const scrubMode = desktop && !reduced;
+  const driftProgress = scrubMode ? progress : active / (FLOW.length - 1);
 
   useEffect(() => {
     if (!scrubMode || !walkRef.current) return;
@@ -185,6 +259,25 @@ export function Architecture() {
     });
     return () => trigger.kill();
   }, [scrubMode]);
+
+  // The detail plate steps forward with the pipeline: advancing slides it in
+  // from the right, going back slides it in from the left.
+  useEffect(() => {
+    const el = detailRef.current;
+    if (!el || reduced) {
+      prevActive.current = active;
+      return;
+    }
+    const delta = active - prevActive.current;
+    prevActive.current = active;
+    if (delta === 0) return;
+    registerGsap();
+    gsap.fromTo(
+      el,
+      { x: 28 * Math.sign(delta), opacity: 0.35 },
+      { x: 0, opacity: 1, duration: 0.5, ease: "expo.out", overwrite: "auto" }
+    );
+  }, [active, reduced]);
 
   const jumpTo = (index: number) => {
     const el = walkRef.current;
@@ -262,28 +355,31 @@ export function Architecture() {
     </div>
   );
 
+  const detailBlock = (
+    <div
+      style={{ transform: `translateX(${driftProgress * 20}px)` }}
+      className={scrubMode ? "" : "transition-transform duration-300 ease-out"}
+    >
+      <div ref={detailRef}>
+        <StepDetail active={active} />
+      </div>
+    </div>
+  );
+
   return (
     <section
       id="architecture"
       ref={root}
-      className="wedge-pattern border-b border-[var(--rule-strong)] bg-[var(--foam-0)] px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28"
+      className="wedge-pattern [background-attachment:fixed] border-b border-[var(--rule-strong)] bg-[var(--foam-0)] px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28"
     >
       <div className="mx-auto w-full max-w-[1280px]">
-        <StationHeader
-          index="03"
-          label="Architecture"
-          title="Five areas, one signal"
-          lede="The system is decoupled at two contracts, so the acoustic engine, the language pipeline and the knowledge store can be tested and replaced independently."
-        />
-
         {scrubMode ? (
           <>
-            <div ref={walkRef} className="relative mt-6" style={{ height: "260vh" }}>
-              <div className="sticky top-0 flex h-[100svh] flex-col justify-center pb-10 pt-20">
-                <div data-reveal>
-                  <StepDetail active={active} />
-                </div>
-                <div className="mt-8">
+            <div ref={walkRef} className="relative" style={{ height: "260vh" }}>
+              <div className="sticky top-0 flex h-[100svh] flex-col pb-6 pt-[72px]">
+                <StationHeader {...HEADER} />
+                <div className="mt-5">{detailBlock}</div>
+                <div className="mt-7" data-reveal>
                   <StepRail
                     active={active}
                     progress={progress}
@@ -291,7 +387,7 @@ export function Architecture() {
                     onSelect={jumpTo}
                   />
                 </div>
-                <p className="mono-label mt-6 text-center text-[var(--muted)]">
+                <p className="mono-label mt-5 text-center text-[var(--muted)] [@media(max-height:760px)]:hidden">
                   Scroll — the signal advances one step at a time
                 </p>
               </div>
@@ -301,8 +397,9 @@ export function Architecture() {
           </>
         ) : (
           <>
-            <div className="mt-10" data-reveal>
-              <StepDetail active={active} />
+            <StationHeader {...HEADER} />
+            <div className="mt-5" data-reveal>
+              {detailBlock}
               <div className="mt-6">
                 <StepRail
                   active={active}
