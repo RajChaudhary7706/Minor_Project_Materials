@@ -41,10 +41,10 @@ export function Close() {
 
           <div className="lg:pt-3" data-reveal>
             <div className="plate p-5">
-              <p className="mono-label text-white/80">Colophon</p>
+              <p className="mono-label text-white/55">Colophon</p>
               <div className="mt-3 space-y-3 border-t border-white/15 pt-3">
                 <div>
-                  <p className="mono-label text-white/80">Repository</p>
+                  <p className="mono-label text-white/55">Repository</p>
                   <a
                     href="https://github.com/PrithvirajSinghChauhan8444/Audio_File"
                     target="_blank"
@@ -55,35 +55,35 @@ export function Close() {
                   </a>
                 </div>
                 <div>
-                  <p className="mono-label text-white/80">Team</p>
-                  <p className="text-[12px] leading-snug text-white/85">{TEAM.join(" · ")}</p>
-                  <p className="mt-1 text-[12px] leading-snug text-white/85">
+                  <p className="mono-label text-white/55">Team</p>
+                  <p className="text-[12px] leading-snug text-white/65">{TEAM.join(" · ")}</p>
+                  <p className="mt-1 text-[12px] leading-snug text-white/65">
                     Supervisor · Dr. Anurag Singh (ECE)
                   </p>
-                  <p className="mt-1 text-[12px] leading-snug text-white/85">
+                  <p className="mt-1 text-[12px] leading-snug text-white/65">
                     Evaluation panel · Dr. Bipin Chandra Mandi · Dr. Maifuz Ali
                   </p>
                 </div>
                 <div>
-                  <p className="mono-label text-white/80">Developer scopes</p>
+                  <p className="mono-label text-white/55">Developer scopes</p>
                   <ul className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2">
                     {SCOPES.map((scope) => (
-                      <li key={scope} className="text-[12px] leading-snug text-white/85">
+                      <li key={scope} className="text-[12px] leading-snug text-white/65">
                         {scope}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="mono-label text-white/80">Data rule</p>
-                  <p className="text-[12px] leading-snug text-white/85">
+                  <p className="mono-label text-white/55">Data rule</p>
+                  <p className="text-[12px] leading-snug text-white/65">
                     Every number is repository-reported with its recording, method and collar. DER is
                     never converted to accuracy or WER.
                   </p>
                 </div>
                 <div>
-                  <p className="mono-label text-white/80">References</p>
-                  <p className="text-[12px] leading-snug text-white/85">
+                  <p className="mono-label text-white/55">References</p>
+                  <p className="text-[12px] leading-snug text-white/65">
                     Full source list in the project report · IEEE model formats for journals, conferences,
                     books and web.
                   </p>

@@ -3,29 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --ink: #1b2a4a;
-  --ink-2: #33476e;
-  --muted: #51607c;
-  --rule: rgba(27, 42, 74, 0.16);
-  --rule-strong: rgba(27, 42, 74, 0.34);
+  --ink: #111c3a;
+  --ink-2: #263252;
+  --muted: #55617a;
+  --rule: rgba(17, 28, 58, 0.16);
+  --rule-strong: rgba(17, 28, 58, 0.34);
 
-  --foam-0: #e6eaf3;
-  --foam-1: #d9e0ef;
-  --foam-2: #c6d2e8;
-  --paper: #f4f5f8;
-  --paper-2: #e9ecf3;
-  --band-member: #b9c6e2;
+  --foam-0: #e4e3e8;
+  --foam-1: #d6d7de;
+  --foam-2: #c3c6d1;
+  --paper: #f2f3f6;
+  --paper-2: #e7e9ef;
+  --band-member: #939bbd;
 
-  --chamber-0: #1e3560;
-  --chamber-1: #29477e;
-  --chamber-2: #38588f;
-  --chamber-3: #4e70a8;
+  --chamber-0: #0b1538;
+  --chamber-1: #101e4a;
+  --chamber-2: #15256d;
+  --chamber-3: #21357f;
 
-  --signal: #8bd184;
+  --signal: #78be72;
   --signal-dim: #3c6e3a;
-  --steel: #8fb0d9;
-  --steel-ink: #3d5a7e;
-  --steel-soft: #dce7f5;
+  --steel: #3e698d;
+  --steel-ink: #274b66;
+  --steel-soft: #b6c7d5;
 
   --font-display: "Barlow Condensed", "Archivo", system-ui, sans-serif;
   --font-sans: "Archivo", system-ui, sans-serif;

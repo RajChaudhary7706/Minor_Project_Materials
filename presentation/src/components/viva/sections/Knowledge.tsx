@@ -161,14 +161,14 @@ export function Knowledge() {
             </div>
 
             <div className="plate p-4 sm:p-5" data-reveal>
-              <p className="mono-label text-white/85">Retrieval score</p>
+              <p className="mono-label text-white/60">Retrieval score</p>
               <p className="mono-readout mt-2 break-words text-[12.5px] leading-relaxed text-[var(--paper)]">
                 final_rank = cosine_similarity × exp(−decay_rate × elapsed_days) × status_weight
               </p>
               <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-white/15 pt-3 sm:grid-cols-4">
                 {STATUS_WEIGHTS.map((item) => (
                   <div key={item.status}>
-                    <p className="mono-label text-white/80">{item.status}</p>
+                    <p className="mono-label text-white/55">{item.status}</p>
                     <p className="mono-readout text-[12px] text-[var(--signal)]">{item.weight}</p>
                   </div>
                 ))}

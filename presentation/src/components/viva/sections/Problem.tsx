@@ -48,7 +48,7 @@ export function Problem() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
           <div className="plate relative overflow-hidden p-5 sm:p-7" data-reveal>
-            <div className="mono-label mb-5 flex items-center justify-between text-white/85">
+            <div className="mono-label mb-5 flex items-center justify-between text-white/60">
               <span>single-microphone mixture</span>
               <span>K sources + noise</span>
             </div>
@@ -61,7 +61,7 @@ export function Problem() {
                   <span className="mono-readout text-[12px] text-[var(--signal)]">
                     {variable.symbol}
                   </span>
-                  <span className="text-[12.5px] leading-snug text-white/85">
+                  <span className="text-[12.5px] leading-snug text-white/60">
                     {variable.meaning}
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export function Problem() {
                 <span className="absolute inset-y-0 left-[38%] w-[46%] bg-[var(--steel)]/35" />
                 <span className="absolute inset-y-0 left-[66%] w-[26%] bg-white/20" />
               </div>
-              <span className="mono-label shrink-0 text-white/80">overlap</span>
+              <span className="mono-label shrink-0 text-white/55">overlap</span>
             </div>
           </div>
 

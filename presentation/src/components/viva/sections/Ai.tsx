@@ -57,12 +57,12 @@ export function Ai() {
                   : "border-white/15 hover:border-white/35"
               }`}
             >
-              <span className="mono-readout text-[10px] text-white/80">
+              <span className="mono-readout text-[10px] text-white/55">
                 S{item.stage}
               </span>
               <span
                 className={`mt-1 block font-mono text-[11px] tracking-[0.1em] ${
-                  index === active ? "text-[var(--signal)]" : "text-white/90"
+                  index === active ? "text-[var(--signal)]" : "text-white/70"
                 }`}
               >
                 {SHORT[index]}
@@ -82,12 +82,12 @@ export function Ai() {
             <h3 className="display mt-2 text-[clamp(1.7rem,2.8vw,2.5rem)] text-[var(--paper)]">
               {stage.title}
             </h3>
-            <p className="mono-label mt-1 text-white/85">
+            <p className="mono-label mt-1 text-white/60">
               Stage {stage.stage} · {stage.subtitle}
             </p>
             <ol className="mt-4 space-y-2">
               {stage.operations.map((operation, index) => (
-                <li key={operation} className="grid grid-cols-[22px_minmax(0,1fr)] gap-2 text-[13px] leading-snug text-white/90">
+                <li key={operation} className="grid grid-cols-[22px_minmax(0,1fr)] gap-2 text-[13px] leading-snug text-white/70">
                   <span className="mono-readout text-[10px] text-[var(--signal)]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -97,7 +97,7 @@ export function Ai() {
             </ol>
             <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/15 pt-3">
               {stage.providers.map((provider) => (
-                <span key={provider} className="border border-white/20 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.08em] text-white/80">
+                <span key={provider} className="border border-white/20 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.08em] text-white/55">
                   {provider}
                 </span>
               ))}
@@ -109,24 +109,24 @@ export function Ai() {
 
           <div className="flex flex-col gap-4">
             <div className="border border-white/15 p-5" data-reveal>
-              <p className="mono-label text-white/80">Knowledge update</p>
+              <p className="mono-label text-white/55">Knowledge update</p>
               <div className="mt-3 divide-y divide-white/10">
                 {KNOWLEDGE_RELATIONSHIPS.map((relationship) => (
                   <div key={relationship.type} className="grid grid-cols-[24px_112px_minmax(0,1fr)] items-baseline gap-2 py-2">
                     <span className="text-[13px] text-[var(--signal)]" aria-hidden>
                       {EDGE_GLYPH[relationship.type]}
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.08em] text-white/90">
+                    <span className="font-mono text-[10px] tracking-[0.08em] text-white/75">
                       {relationship.type}
                     </span>
-                    <span className="text-[12px] text-white/85">{EDGE_SHORT[relationship.type]}</span>
+                    <span className="text-[12px] text-white/60">{EDGE_SHORT[relationship.type]}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="border border-white/15 p-5" data-reveal>
-              <p className="mono-label text-white/80">Pronoun rule</p>
+              <p className="mono-label text-white/55">Pronoun rule</p>
               <p className="mt-2 text-[15px] leading-snug text-[var(--paper)]">
                 “I&apos;ll handle it” resolves to a speaker and an action{" "}
                 <span className="text-[var(--signal)]">only when the context supports it</span>. Otherwise it stays unresolved.

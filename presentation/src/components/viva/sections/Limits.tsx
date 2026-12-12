@@ -67,7 +67,7 @@ export function Limits() {
             </p>
             <ul className="border-t border-white/20">
               {HELD.map((item) => (
-                <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-[13.5px] leading-snug text-white/90">
+                <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-[13.5px] leading-snug text-white/75">
                   <span aria-hidden className="text-[var(--signal)]">✓</span>
                   {item}
                 </li>
@@ -80,7 +80,7 @@ export function Limits() {
             </p>
             <ul className="border-t border-white/20">
               {OPEN.map((item) => (
-                <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-[13.5px] leading-snug text-white/85">
+                <li key={item} className="flex gap-3 border-b border-white/10 py-2.5 text-[13.5px] leading-snug text-white/60">
                   <span aria-hidden className="text-[var(--steel-soft)]">–</span>
                   {item}
                 </li>
@@ -91,8 +91,8 @@ export function Limits() {
 
         <div className="mt-12" data-reveal>
           <div className="mb-3 flex items-baseline justify-between border-b border-white/20 pb-2">
-            <p className="mono-label text-white/85">Next, in four clusters</p>
-            <p className="mono-label text-white/80">22 tracked items</p>
+            <p className="mono-label text-white/60">Next, in four clusters</p>
+            <p className="mono-label text-white/55">22 tracked items</p>
           </div>
           <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             {ROADMAP.map((row, index) => (
@@ -103,7 +103,7 @@ export function Limits() {
                   </span>
                   <h3 className="display text-[1.5rem] text-[var(--paper)]">{row.group}</h3>
                 </div>
-                <p className="mt-1.5 text-[12px] leading-snug text-white/80">{row.items}</p>
+                <p className="mt-1.5 text-[12px] leading-snug text-white/55">{row.items}</p>
               </div>
             ))}
           </div>

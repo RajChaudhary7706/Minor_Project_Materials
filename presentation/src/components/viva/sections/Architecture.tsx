@@ -96,7 +96,7 @@ export function Architecture() {
               <h3 className="display text-[clamp(2rem,3.4vw,3rem)] text-[var(--paper)]">
                 {FLOW[active].label}
               </h3>
-              <div className="mono-label mt-2 flex items-center justify-between text-white/85">
+              <div className="mono-label mt-2 flex items-center justify-between text-white/60">
                 <span className="text-[var(--steel)]">
                   AREA {FLOW[active].area} · {AREA_NAME[FLOW[active].area].toUpperCase()}
                 </span>
@@ -104,12 +104,12 @@ export function Architecture() {
                   {String(active + 1).padStart(2, "0")} / {FLOW.length}
                 </span>
               </div>
-              <p className="mt-3 min-h-[3.5em] max-w-[42ch] text-[14px] leading-relaxed text-white/85">
+              <p className="mt-3 min-h-[3.5em] max-w-[42ch] text-[14px] leading-relaxed text-white/65">
                 {FLOW[active].line}
               </p>
 
               <div className="mt-6 border-t border-white/15 pt-4">
-                <div className="mono-label mb-2 flex justify-between text-white/80">
+                <div className="mono-label mb-2 flex justify-between text-white/55">
                   <span>signal</span>
                   <span>knowledge</span>
                 </div>

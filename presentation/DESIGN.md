@@ -2,21 +2,21 @@
 name: Multi-Speaker Conversation Intelligence
 description: A viva walkthrough of a speaker-aware meeting intelligence system, set in a measurement chamber.
 colors:
-  ink: "#1B2A4A"
-  ink-2: "#33476E"
-  muted: "#51607C"
-  foam: "#E6EAF3"
-  foam-deep: "#C6D2E8"
-  paper: "#F4F5F8"
-  paper-2: "#E9ECF3"
-  chamber: "#38588F"
-  chamber-mid: "#29477E"
-  chamber-deep: "#1E3560"
-  signal: "#8BD184"
+  ink: "#111C3A"
+  ink-2: "#263252"
+  muted: "#55617A"
+  foam: "#E4E3E8"
+  foam-deep: "#C3C6D1"
+  paper: "#F2F3F6"
+  paper-2: "#E7E9EF"
+  chamber: "#15256D"
+  chamber-mid: "#101E4A"
+  chamber-deep: "#0B1538"
+  signal: "#78BE72"
   signal-deep: "#3C6E3A"
-  institute-steel: "#8FB0D9"
-  steel-ink: "#3D5A7E"
-  steel-soft: "#DCE7F5"
+  institute-steel: "#3E698D"
+  steel-ink: "#274B66"
+  steel-soft: "#B6C7D5"
 typography:
   display:
     fontFamily: "Barlow Condensed, Archivo, system-ui, sans-serif"
@@ -99,21 +99,21 @@ Density is uneven by design. A station can be a single sentence over a formula, 
 A restrained instrument palette: two warm neutrals, one near-black, one signal green, one institute steel.
 
 ### Primary
-- **Signal Phosphor** (#8BD184): live signal, measured values, active states and the one accent on dark plates. It appears only where something is actually happening.
+- **Signal Phosphor** (#78BE72): live signal, measured values, active states and the one accent on dark plates. It appears only where something is actually happening.
 - **Deep Signal** (#3C6E3A): signal text on light surfaces, where the phosphor is too light to read.
 
 ### Secondary
-- **Institute Steel** (#8FB0D9): the playhead, overlap markers, and the second data channel on instrument plates.
-- **Steel Ink** (#3D5A7E): amber used as text on paper, darkened to hold contrast.
-- **Steel Soft** (#DCE7F5): scope and caveat text on charcoal.
+- **Institute Steel** (#3E698D): the playhead, overlap markers, and the second data channel on instrument plates.
+- **Steel Ink** (#274B66): amber used as text on paper, darkened to hold contrast.
+- **Steel Soft** (#B6C7D5): scope and caveat text on charcoal.
 
 ### Neutral
-- **Instrument Charcoal** (#38588F): the primary dark plate.
-- **Chamber Black** (#1E3560): the deepest ground and button fill.
-- **Wedge Gray** (#E6EAF3): the light section field, drawn from the foam motif.
-- **Paper** (#F4F5F8): record surfaces, detail panels, light section ground.
-- **Ink** (#1B2A4A): primary text and hairlines.
-- **Muted** (#51607C): secondary text on light surfaces.
+- **Instrument Charcoal** (#15256D): the primary dark plate.
+- **Chamber Black** (#0B1538): the deepest ground and button fill.
+- **Wedge Gray** (#E4E3E8): the light section field, drawn from the foam motif.
+- **Paper** (#F2F3F6): record surfaces, detail panels, light section ground.
+- **Ink** (#111C3A): primary text and hairlines.
+- **Muted** (#55617A): secondary text on light surfaces.
 
 ### Named Rules
 **The One Signal Rule.** Phosphor green marks live signal or measured state. It is never decoration, never a background wash, and never used to make something look important.
