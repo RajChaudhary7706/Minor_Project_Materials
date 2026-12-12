@@ -55,7 +55,7 @@ const EMBEDDINGS = Array.from({ length: 26 }, (_, i) => {
   };
 });
 
-const CLUSTER_COLOR = ["var(--signal)", "var(--amber)", "#8FA8C8"];
+const CLUSTER_COLOR = ["var(--signal)", "var(--steel)", "#8FA8C8"];
 
 function DspVisual({ group }: { group: Group }) {
   return (
@@ -116,7 +116,7 @@ function DspVisual({ group }: { group: Group }) {
             </div>
             <div className="flex w-[74px] shrink-0 flex-col justify-between border-l border-white/15 pl-3">
               <span className="mono-label text-white/55">8 kHz</span>
-              <svg viewBox="0 0 60 60" className="h-14 w-full text-[var(--amber)]" aria-hidden>
+              <svg viewBox="0 0 60 60" className="h-14 w-full text-[var(--steel)]" aria-hidden>
                 <path
                   d="M2 58 C 18 58 22 2 30 2 C 38 2 42 58 58 58"
                   fill="none"
@@ -169,7 +169,7 @@ function DspVisual({ group }: { group: Group }) {
                         left: `${(seg.startRatio * 100).toFixed(2)}%`,
                         width: `${((seg.endRatio - seg.startRatio) * 100).toFixed(2)}%`,
                         background: seg.overlap ? "rgba(217,154,43,0.35)" : `${CLUSTER_COLOR[lane]}33`,
-                        borderColor: seg.overlap ? "var(--amber)" : CLUSTER_COLOR[lane],
+                        borderColor: seg.overlap ? "var(--steel)" : CLUSTER_COLOR[lane],
                       }}
                       title={seg.provenance}
                     />
@@ -191,8 +191,8 @@ function DspVisual({ group }: { group: Group }) {
               <span className="absolute left-[8%] top-2 h-7 border border-[var(--signal)] bg-[var(--signal)]/20" style={{ width: "52%" }}>
                 <span className="mono-label absolute -top-5 left-0 text-[var(--signal)]">a → b</span>
               </span>
-              <span className="absolute left-[42%] top-[52px] h-7 border border-[var(--amber)] bg-[var(--amber)]/20" style={{ width: "44%" }}>
-                <span className="mono-label absolute -top-5 left-0 text-[var(--amber)]">c → d</span>
+              <span className="absolute left-[42%] top-[52px] h-7 border border-[var(--steel)] bg-[var(--steel)]/20" style={{ width: "44%" }}>
+                <span className="mono-label absolute -top-5 left-0 text-[var(--steel)]">c → d</span>
               </span>
               <span className="absolute left-[42%] top-2 h-[84px] w-[18%] border-x border-dashed border-white/50 bg-white/10" />
             </div>
@@ -355,7 +355,7 @@ export function Dsp() {
                       </ul>
                     ) : null}
                     {stage.caveat ? (
-                      <p className="mt-auto border-t border-[var(--rule)] pt-3 text-[12px] leading-snug text-[var(--amber-ink)]">
+                      <p className="mt-auto border-t border-[var(--rule)] pt-3 text-[12px] leading-snug text-[var(--steel-ink)]">
                         Caveat · {stage.caveat}
                       </p>
                     ) : null}

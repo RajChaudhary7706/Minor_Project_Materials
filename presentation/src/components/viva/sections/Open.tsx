@@ -2,66 +2,37 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { Readout } from "../ui";
 import { useReducedMotion } from "../motion";
 
-const BAR_COUNT = 132;
-
-function waveHeights() {
-  return Array.from({ length: BAR_COUNT }, (_, i) => {
-    const envelope = Math.sin((i / BAR_COUNT) * Math.PI);
-    const carrier =
-      0.42 +
-      0.3 * Math.abs(Math.sin(i * 0.41)) +
-      0.22 * Math.abs(Math.sin(i * 1.17 + 0.8)) +
-      0.1 * Math.abs(Math.sin(i * 2.3));
-    return Math.max(0.08, envelope * carrier);
-  });
-}
-
-const SPEAKER_LANES = [
-  { label: "SPEAKER_00", color: "var(--signal)", segments: [[2, 22], [30, 47], [58, 71], [80, 96]] },
-  { label: "SPEAKER_01", color: "var(--amber)", segments: [[20, 36], [49, 60], [73, 84], [90, 100]] },
-  { label: "SPEAKER_02", color: "#8FA8C8", segments: [[38, 50], [62, 69], [86, 93]] },
-] as const;
+const TEAM = ["Prithviraj Singh Chauhan", "Madhv Joshi", "Raj Chaudhary"];
 
 export function Open({ onBegin }: { onBegin: () => void }) {
   const reduced = useReducedMotion();
   const root = useRef<HTMLElement>(null);
-  const heights = useRef(waveHeights());
 
   useEffect(() => {
     if (reduced || !root.current) return;
     const context = gsap.context(() => {
-      gsap.from("[data-open-line]", {
+      gsap.from("[data-entry-line]", {
         yPercent: 110,
         duration: 1,
         stagger: 0.09,
         ease: "expo.out",
       });
-      gsap.from("[data-open-bar]", {
-        scaleY: 0,
-        transformOrigin: "center",
+      gsap.from("[data-entry-panel]", {
+        opacity: 0,
+        y: 16,
         duration: 0.8,
-        stagger: { each: 0.004, from: "start" },
+        stagger: 0.07,
         ease: "expo.out",
-        delay: 0.15,
+        delay: 0.25,
       });
-      gsap.from("[data-open-lane]", {
-        scaleX: 0,
-        transformOrigin: "left center",
+      gsap.from("[data-entry-mark]", {
+        scale: 0.85,
+        opacity: 0,
         duration: 0.9,
-        stagger: 0.08,
         ease: "expo.out",
         delay: 0.35,
-      });
-      gsap.from("[data-open-meta]", {
-        opacity: 0,
-        y: 14,
-        duration: 0.8,
-        stagger: 0.06,
-        ease: "expo.out",
-        delay: 0.45,
       });
     }, root);
     return () => context.revert();
@@ -71,107 +42,97 @@ export function Open({ onBegin }: { onBegin: () => void }) {
     <section
       id="open"
       ref={root}
-      className="wedge-field relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[var(--rule-strong)] px-5 pb-12 pt-20 sm:px-8 sm:pb-14 sm:pt-24"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--paper)]"
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5 sm:gap-7">
-        <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <h1 className="display text-[clamp(3.4rem,8.4vw,7.4rem)] text-[var(--ink)]">
-            <span className="block overflow-hidden">
-              <span className="block" data-open-line>
-                Multi-Speaker
-              </span>
+      {/* Title band */}
+      <div className="relative flex flex-1 flex-col justify-center bg-[var(--chamber-2)] px-5 pb-10 pt-24 text-center text-[var(--paper)] sm:px-8 sm:pb-14 sm:pt-28">
+        <h1 className="mx-auto max-w-[42ch] font-sans text-[clamp(1.7rem,4.2vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.01em]">
+          <span className="block overflow-hidden">
+            <span className="block" data-entry-line>
+              Multi-Speaker Conversation Intelligence:
             </span>
-            <span className="block overflow-hidden">
-              <span className="block" data-open-line>
-                Conversation
-              </span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="block" data-entry-line>
+              From Meeting Audio to Searchable Insights
             </span>
-            <span className="block overflow-hidden">
-              <span className="block text-[var(--signal-dim)]" data-open-line>
-                Intelligence
-              </span>
-            </span>
-          </h1>
+          </span>
+        </h1>
+        <p
+          className="mx-auto mt-4 max-w-[96ch] text-[clamp(0.78rem,1.15vw,0.95rem)] leading-relaxed text-[var(--steel-soft)]"
+          data-entry-panel
+        >
+          Integrated DSP Diarization, 6-Layer AI Extraction &amp; Evidence-Linked RAG
+          <span className="mx-2 text-white/50" aria-hidden>
+            |
+          </span>
+          Branch: integrate/unified-pipeline
+        </p>
+      </div>
 
-          <div className="max-w-[46ch] pb-2">
-            <p className="text-[17px] leading-snug text-[var(--ink-2)]" data-open-meta>
-              One meeting. Many voices. One evidence-linked memory you can question.
+      {/* Members band */}
+      <div className="bg-[var(--band-member)] px-5 py-4 text-[var(--ink)] sm:px-8 sm:py-5">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-4 sm:grid-cols-2 sm:gap-8">
+          <div className="flex gap-4" data-entry-panel>
+            <p className="shrink-0 text-[14px] font-semibold leading-snug sm:text-[15px]">
+              Group Member(s):
             </p>
-            <p className="mono-label mt-3 text-[var(--muted)]" data-open-meta>
-              Minor project viva · 10-20 minutes
-            </p>
-            <button type="button" onClick={onBegin} className="btn mt-6" data-open-meta>
-              Begin the walkthrough
-              <span aria-hidden>→</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="plate relative overflow-hidden" data-open-meta>
-          <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
-            <span className="mono-label text-white/60">Acoustic intelligence workbench</span>
-            <span className="mono-label hidden text-white/55 sm:inline">
-              Session 01 · 16 kHz · mono
-            </span>
-            <span className="mono-label flex items-center gap-2 text-white/60">
-              <span className="inline-block h-1.5 w-1.5 bg-[var(--signal)]" aria-hidden />
-              capturing
-            </span>
-          </div>
-
-          <div className="relative px-4 pb-3 pt-4 sm:px-6">
-            <div className="relative h-[76px] w-full sm:h-[112px]">
-              <div className="absolute inset-x-0 top-1/2 h-px bg-white/15" aria-hidden />
-              <div className="flex h-full items-center justify-between gap-[2px]">
-                {heights.current.map((height, index) => (
-                  <span
-                    key={index}
-                    data-open-bar
-                    className="block flex-1 bg-[var(--signal)]/85"
-                    style={{ height: `${(height * 100).toFixed(2)}%` }}
-                  />
-                ))}
-              </div>
-              <div
-                className="signal-sweep absolute bottom-1 top-1 w-px bg-[var(--amber)]"
-                aria-hidden
-              />
+            <div className="space-y-0.5">
+              {TEAM.map((name) => (
+                <p key={name} className="text-[14px] leading-snug sm:text-[15px]">
+                  {name}
+                </p>
+              ))}
             </div>
           </div>
-
-          <div className="space-y-2 border-t border-white/15 px-4 py-3 sm:px-6">
-            {SPEAKER_LANES.map((lane) => (
-              <div key={lane.label} className="flex items-center gap-3">
-                <span className="mono-label w-[86px] shrink-0 text-white/60">{lane.label}</span>
-                <div className="relative h-2.5 flex-1 bg-white/10">
-                  {lane.segments.map(([start, end], index) => (
-                    <span
-                      key={index}
-                      data-open-lane
-                      className="absolute inset-y-0"
-                      style={{
-                        left: `${start}%`,
-                        width: `${end - start}%`,
-                        background: lane.color,
-                        opacity: 0.9,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-            <p className="mono-label pt-1 text-right text-white/55">
-              anonymous labels · overlap kept, not hidden
+          <div className="space-y-2 sm:justify-self-end sm:text-left" data-entry-panel>
+            <p className="text-[14px] leading-snug sm:text-[15px]">
+              <span className="font-semibold">Supervisor:</span> Anurag Singh
+            </p>
+            <p className="text-[14px] leading-snug sm:text-[15px]">
+              <span className="font-semibold">Date:</span>{" "}
+              <span className="font-mono">14/12/26</span>
             </p>
           </div>
-
-          <div className="grid grid-cols-4 gap-x-3 gap-y-4 border-t border-white/15 px-4 py-3 sm:gap-x-6 sm:py-4 sm:px-6">
-            <Readout dark signal label="Diarization error" value="5.99" unit="% DER" />
-            <Readout dark label="Canonical rate" value="16" unit="kHz mono" />
-            <Readout dark label="AI pipeline" value="6" unit="stages" />
-            <Readout dark label="Test suite" value="460/468" unit="passing" />
-          </div>
         </div>
+      </div>
+
+      {/* Institute band */}
+      <div className="bg-[var(--paper)] px-5 py-5 text-[var(--ink)] sm:px-8 sm:py-7">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5" data-entry-panel>
+            <div data-entry-mark className="shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/college_logo.png"
+                alt="Institute emblem, Dr. Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur"
+                width={120}
+                height={120}
+                className="h-[76px] w-[76px] object-contain sm:h-[112px] sm:w-[112px]"
+              />
+            </div>
+            <p className="max-w-[30ch] text-[clamp(1rem,2.1vw,1.7rem)] font-bold leading-[1.18] text-[var(--chamber-2)]">
+              Dr. Shyama Prasad Mukherjee International Institute of Information Technology,
+              Naya Raipur
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onBegin}
+            className="btn ml-auto w-full sm:w-auto"
+            data-entry-panel
+          >
+            Begin the walkthrough
+            <span aria-hidden>→</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Footer strip */}
+      <div className="mt-auto bg-[var(--chamber-2)] px-5 py-2.5 text-center text-[var(--paper)] sm:px-8">
+        <p className="text-[11px] tracking-wide sm:text-[12px]">
+          International Institute of Information Technology, Naya Raipur
+        </p>
       </div>
     </section>
   );

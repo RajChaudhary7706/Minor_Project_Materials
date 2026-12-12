@@ -70,7 +70,7 @@ export function Problem() {
             <div className="mt-5 flex items-center gap-3 border-t border-white/15 pt-4">
               <div className="relative h-6 flex-1">
                 <span className="absolute inset-y-0 left-[4%] w-[58%] bg-[var(--signal)]/30" />
-                <span className="absolute inset-y-0 left-[38%] w-[46%] bg-[var(--amber)]/35" />
+                <span className="absolute inset-y-0 left-[38%] w-[46%] bg-[var(--steel)]/35" />
                 <span className="absolute inset-y-0 left-[66%] w-[26%] bg-white/20" />
               </div>
               <span className="mono-label shrink-0 text-white/55">overlap</span>

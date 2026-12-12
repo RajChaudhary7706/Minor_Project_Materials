@@ -10,6 +10,8 @@ const SCOPES = [
   "Database & vector KB",
 ];
 
+const TEAM = ["Madhv Joshi", "Prithviraj Singh Chauhan", "Raj Chaudhary"];
+
 export function Close() {
   const reduced = useReducedMotion();
   const root = useRef<HTMLElement>(null);
@@ -51,6 +53,16 @@ export function Close() {
                   >
                     PrithvirajSinghChauhan8444 / Audio_File
                   </a>
+                </div>
+                <div>
+                  <p className="mono-label text-white/55">Team</p>
+                  <p className="text-[12px] leading-snug text-white/65">{TEAM.join(" · ")}</p>
+                  <p className="mt-1 text-[12px] leading-snug text-white/65">
+                    Supervisor · Dr. Anurag Singh (ECE)
+                  </p>
+                  <p className="mt-1 text-[12px] leading-snug text-white/65">
+                    Evaluation panel · Dr. Bipin Chandra Mandi · Dr. Maifuz Ali
+                  </p>
                 </div>
                 <div>
                   <p className="mono-label text-white/55">Developer scopes</p>

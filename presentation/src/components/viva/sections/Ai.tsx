@@ -102,7 +102,7 @@ export function Ai() {
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[11.5px] leading-snug text-[var(--amber-soft)]">
+            <p className="mt-3 text-[11.5px] leading-snug text-[var(--steel-soft)]">
               Scope · {stage.honestyNote}
             </p>
           </div>

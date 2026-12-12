@@ -97,7 +97,7 @@ export function Architecture() {
                 {FLOW[active].label}
               </h3>
               <div className="mono-label mt-2 flex items-center justify-between text-white/60">
-                <span className="text-[var(--amber)]">
+                <span className="text-[var(--steel)]">
                   AREA {FLOW[active].area} · {AREA_NAME[FLOW[active].area].toUpperCase()}
                 </span>
                 <span className="text-[var(--signal)]">
