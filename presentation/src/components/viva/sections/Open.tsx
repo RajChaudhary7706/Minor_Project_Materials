@@ -60,12 +60,12 @@ export function Open({ onBegin }: { onBegin: () => void }) {
     <section
       id="open"
       ref={root}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--paper)]"
+      className="relative flex h-[100svh] flex-col overflow-hidden bg-[var(--paper)]"
     >
       {/* Title band */}
-      <div className="relative flex flex-1 flex-col justify-center bg-[var(--chamber-2)] px-5 pb-10 pt-10 text-center text-[var(--paper)] sm:px-8 sm:pb-14 sm:pt-12">
+      <div className="relative flex min-h-0 flex-1 flex-col justify-center bg-[var(--chamber-2)] px-5 py-[4vh] text-center text-[var(--paper)] sm:px-8">
         <div data-exit="fast">
-          <h1 className="mx-auto max-w-[42ch] font-sans text-[clamp(1.7rem,4.2vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.01em]">
+          <h1 className="mx-auto max-w-[42ch] font-sans text-[clamp(1.5rem,min(4.2vw,5.4vh),3.2rem)] font-bold leading-[1.12] tracking-[-0.01em]">
           <span className="block overflow-hidden">
             <span className="block" data-entry-line>
               Multi-Speaker Conversation Intelligence:
@@ -91,7 +91,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
       </div>
 
       {/* Members band */}
-      <div data-exit="slow" className="relative z-10 bg-[var(--band-member)] px-5 py-4 text-[var(--ink)] sm:px-8 sm:py-5">
+      <div data-exit="slow" className="relative z-10 bg-[var(--band-member)] px-5 py-[2vh] text-[var(--ink)] sm:px-8">
         <div className="mx-auto grid w-full max-w-[1280px] gap-4 sm:grid-cols-2 sm:gap-8">
           <div className="flex gap-4" data-entry-panel>
             <p className="shrink-0 text-[14px] font-semibold leading-snug sm:text-[15px]">
@@ -118,7 +118,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
       </div>
 
       {/* Institute band */}
-      <div data-exit="mid" className="bg-[var(--paper)] px-5 py-5 text-[var(--ink)] sm:px-8 sm:py-7">
+      <div data-exit="mid" className="bg-[var(--paper)] px-5 py-[2.5vh] text-[var(--ink)] sm:px-8">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-4">
           <div className="flex min-w-0 items-center gap-4 sm:gap-5" data-entry-panel>
             <div data-entry-mark className="shrink-0">
@@ -128,10 +128,10 @@ export function Open({ onBegin }: { onBegin: () => void }) {
                 alt="Institute emblem, Dr. Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur"
                 width={120}
                 height={120}
-                className="h-[76px] w-[76px] object-contain sm:h-[112px] sm:w-[112px]"
+                className="aspect-square h-[clamp(56px,12vh,112px)] w-[clamp(56px,12vh,112px)] object-contain"
               />
             </div>
-            <p className="max-w-[30ch] text-[clamp(1rem,2.1vw,1.7rem)] font-bold leading-[1.18] text-[var(--chamber-2)]">
+            <p className="max-w-[30ch] text-[clamp(0.95rem,min(2.1vw,3vh),1.7rem)] font-bold leading-[1.18] text-[var(--chamber-2)]">
               Dr. Shyama Prasad Mukherjee International Institute of Information Technology,
               Naya Raipur
             </p>
