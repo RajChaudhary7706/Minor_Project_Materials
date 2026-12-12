@@ -132,7 +132,7 @@ export function VivaDeck() {
                 className={`px-2 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.1em] transition-colors ${
                   index === active
                     ? "bg-[var(--paper)] text-[var(--ink)]"
-                    : "text-white/60 hover:text-white/85"
+                    : "text-white/85 hover:text-white/85"
                 }`}
               >
                 <span className="mr-1 opacity-60">{station.num}</span>
@@ -142,10 +142,10 @@ export function VivaDeck() {
           </nav>
 
           <div className="ml-auto flex items-center gap-3 lg:ml-0">
-            <span className="mono-label text-white/55">
+            <span className="mono-label text-white/80">
               {STATIONS[active].num} / {String(STATIONS.length).padStart(2, "0")}
             </span>
-            <span className="mono-label hidden text-white/55 lg:inline">Viva · 10-20 min</span>
+            <span className="mono-label hidden text-white/80 lg:inline">Viva · 10-20 min</span>
           </div>
         </div>
         <div className="h-[2px] w-full bg-white/10" aria-hidden>

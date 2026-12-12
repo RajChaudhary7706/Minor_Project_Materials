@@ -60,7 +60,7 @@ const CLUSTER_COLOR = ["var(--signal)", "var(--steel)", "#8FA8C8"];
 function DspVisual({ group }: { group: Group }) {
   return (
     <div className="plate relative h-full min-h-[300px] overflow-hidden p-4 sm:p-5">
-      <div className="mono-label flex items-center justify-between text-white/60">
+      <div className="mono-label flex items-center justify-between text-white/85">
         <span>Inspection scope</span>
         <span className="text-[var(--signal)]">
           {group === "condition" && "WAVEFORM · dBFS"}
@@ -84,7 +84,7 @@ function DspVisual({ group }: { group: Group }) {
                 />
               ))}
             </div>
-            <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/55">
+            <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/80">
               <span>0.000 s</span>
               <span>0.512 s</span>
               <span>1.024 s</span>
@@ -115,7 +115,7 @@ function DspVisual({ group }: { group: Group }) {
               ))}
             </div>
             <div className="flex w-[74px] shrink-0 flex-col justify-between border-l border-white/15 pl-3">
-              <span className="mono-label text-white/55">8 kHz</span>
+              <span className="mono-label text-white/80">8 kHz</span>
               <svg viewBox="0 0 60 60" className="h-14 w-full text-[var(--steel)]" aria-hidden>
                 <path
                   d="M2 58 C 18 58 22 2 30 2 C 38 2 42 58 58 58"
@@ -124,8 +124,8 @@ function DspVisual({ group }: { group: Group }) {
                   strokeWidth="1.5"
                 />
               </svg>
-              <span className="mono-label text-white/55">Hann</span>
-              <span className="mono-label text-white/55">0 Hz</span>
+              <span className="mono-label text-white/80">Hann</span>
+              <span className="mono-label text-white/80">0 Hz</span>
             </div>
           </div>
         ) : null}
@@ -150,8 +150,8 @@ function DspVisual({ group }: { group: Group }) {
                 }}
               />
             ))}
-            <span className="mono-label absolute bottom-2 left-2 text-white/55">192-D or 512-D</span>
-            <span className="mono-label absolute right-2 top-2 text-white/55">cosine distance</span>
+            <span className="mono-label absolute bottom-2 left-2 text-white/80">192-D or 512-D</span>
+            <span className="mono-label absolute right-2 top-2 text-white/80">cosine distance</span>
           </div>
         ) : null}
 
@@ -159,7 +159,7 @@ function DspVisual({ group }: { group: Group }) {
           <div className="flex h-full flex-col justify-center gap-5">
             {(["SPEAKER_00", "SPEAKER_01", "SPEAKER_02"] as const).map((speaker, lane) => (
               <div key={speaker} className="flex items-center gap-3">
-                <span className="mono-label w-[84px] shrink-0 text-white/60">{speaker}</span>
+                <span className="mono-label w-[84px] shrink-0 text-white/85">{speaker}</span>
                 <div className="relative h-6 flex-1 border border-white/10 bg-white/5">
                   {TIMELINE_SEGMENTS_3D.filter((seg) => seg.speaker === speaker).map((seg) => (
                     <span
@@ -177,7 +177,7 @@ function DspVisual({ group }: { group: Group }) {
                 </div>
               </div>
             ))}
-            <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/55">
+            <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/80">
               <span>0 s</span>
               <span>amber = overlap flagged</span>
               <span>end</span>
@@ -199,7 +199,7 @@ function DspVisual({ group }: { group: Group }) {
             <p className="mono-readout text-[13px] text-[var(--paper)]">
               o = max(0, min(b, d) − max(a, c)) &gt; 0
             </p>
-            <p className="max-w-[52ch] text-[12.5px] leading-snug text-white/55">
+            <p className="max-w-[52ch] text-[12.5px] leading-snug text-white/80">
               Overlap is kept as an explicit uncertainty flag. Both speaker labels survive; the audio is not
               claimed to be cleanly separated.
             </p>

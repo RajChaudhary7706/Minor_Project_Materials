@@ -21,7 +21,7 @@ export function StationHeader({
         dark ? "border-white/20" : "border-[var(--rule-strong)]"
       }`}
     >
-      <div className={`mono-label pt-2 ${dark ? "text-white/55" : "text-[var(--muted)]"}`}>
+      <div className={`mono-label pt-2 ${dark ? "text-white/80" : "text-[var(--muted)]"}`}>
         {index} / {label}
       </div>
       <div>
@@ -35,7 +35,7 @@ export function StationHeader({
         {lede ? (
           <p
             className={`mt-3 max-w-[62ch] text-[15px] leading-relaxed ${
-              dark ? "text-white/70" : "text-[var(--muted)]"
+              dark ? "text-white/90" : "text-[var(--muted)]"
             }`}
           >
             {lede}
@@ -61,7 +61,7 @@ export function Readout({
 }) {
   return (
     <div className={`min-w-0 ${dark ? "text-[var(--paper)]" : "text-[var(--ink)]"}`}>
-      <div className={`mono-label mb-1 ${dark ? "text-white/60" : "text-[var(--muted)]"}`}>
+      <div className={`mono-label mb-1 ${dark ? "text-white/85" : "text-[var(--muted)]"}`}>
         {label}
       </div>
       <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
@@ -73,7 +73,7 @@ export function Readout({
           {value}
         </span>
         {unit ? (
-          <span className={`mono-label ${dark ? "text-white/60" : "text-[var(--muted)]"}`}>
+          <span className={`mono-label ${dark ? "text-white/85" : "text-[var(--muted)]"}`}>
             {unit}
           </span>
         ) : null}
@@ -102,7 +102,7 @@ const STATUS_STYLE: Record<string, { label: string; tone: string }> = {
 export function StatusTag({ status, dark = false }: { status: string; dark?: boolean }) {
   const style = STATUS_STYLE[status] ?? {
     label: status.toUpperCase(),
-    tone: dark ? "text-white/60 border-white/30" : "text-[var(--muted)] border-[var(--rule-strong)]",
+    tone: dark ? "text-white/85 border-white/30" : "text-[var(--muted)] border-[var(--rule-strong)]",
   };
   return (
     <span
