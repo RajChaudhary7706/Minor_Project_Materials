@@ -200,7 +200,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.35rem 0.6rem;
   font-family: var(--font-mono);
   font-size: 10px;

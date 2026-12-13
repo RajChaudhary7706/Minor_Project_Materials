@@ -132,7 +132,7 @@ export function Evidence() {
                         title={`250 ms collar: ${row.collar250msDER}%`}
                       />
                     </Track>
-                    <span className="mono-label w-[24px] shrink-0 text-[var(--muted)]">
+                    <span className="mono-label w-[40px] shrink-0 text-[var(--muted)]">
                       {index === 0 ? "BASE" : "OURS"}
                     </span>
                   </div>

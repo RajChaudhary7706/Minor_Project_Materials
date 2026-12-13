@@ -42,7 +42,7 @@ const SCOPE_LABELS = [
 
 const SPECTRUM = Array.from({ length: 16 }, (_, row) =>
   Array.from({ length: 48 }, (_, col) => {
-    const band = Math.exp(-Math.pow((row - 4 - 4 * Math.sin(col * 0.16)) / 4.2, 2));
+    const band = Math.exp(-Math.pow((row - 7.5 - 3.5 * Math.sin(col * 0.16)) / 3.2, 2));
     const grit = 0.35 + 0.65 * Math.abs(Math.sin(col * 0.7 + row * 1.3));
     return Math.min(1, band * grit + (row > 12 ? 0.08 : 0));
   })
@@ -104,12 +104,12 @@ function WaveRow({
   height?: number;
 }) {
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-3">
+    <div className="flex h-full min-h-0 min-w-0 flex-1 items-center gap-3">
       <span className="mono-label w-[64px] shrink-0 text-white/60">{label}</span>
       <svg
         viewBox={`0 0 640 ${height}`}
         preserveAspectRatio="none"
-        className="h-full min-w-0 flex-1"
+        className="h-full min-h-0 min-w-0 flex-1"
         aria-hidden
       >
         {dashedMid ? (
@@ -150,7 +150,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     const dots = Array.from({ length: 25 }, (_, i) => i / 24);
     return (
       <div className="flex h-full flex-col">
-        <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="min-h-0 flex-1" aria-hidden>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="min-h-0 w-full flex-1" aria-hidden>
           <line x1="0" x2="640" y1="90" y2="90" stroke="rgba(244,241,234,0.25)" strokeDasharray="5 5" />
           <path d={wavePath((t) => Math.sin(t * Math.PI * 2 * 2))} fill="none" stroke="var(--signal)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" opacity="0.55" />
           {dots.map((t, i) => {
@@ -204,9 +204,9 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     const right = (t: number) => Math.sin(t * Math.PI * 2 * 3 + 0.9) * 0.7;
     return (
       <div className="flex h-full flex-col gap-3">
-        <WaveRow label="left" d={wavePath(left)} height={120} />
-        <WaveRow label="right" d={wavePath(right)} height={120} />
-        <WaveRow label="(L+R)/2" stroke="var(--amber)" d={wavePath((t) => (left(t) + right(t)) / 2)} height={120} />
+        <WaveRow label="left" d={wavePath(left, 120)} height={120} />
+        <WaveRow label="right" d={wavePath(right, 120)} height={120} />
+        <WaveRow label="(L+R)/2" stroke="var(--amber)" d={wavePath((t) => (left(t) + right(t)) / 2, 120)} height={120} />
         <p className="mono-label text-white/55">one channel required by VAD · STT — spatial cues are lost</p>
       </div>
     );
@@ -216,10 +216,10 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     return (
       <div className="flex h-full flex-col gap-4">
         <div className="relative flex min-h-0 flex-1 flex-col">
-          <WaveRow label="before" d={wavePath((t) => 0.38 + speech(t) * 0.62)} height={160} />
+          <WaveRow label="before" d={wavePath((t) => 0.38 + speech(t) * 0.62, 160)} height={160} />
           <span className="mono-label absolute right-2 top-1 text-[var(--amber)]">mean ≠ 0 — DC bias</span>
         </div>
-        <WaveRow label="centred" d={wavePath((t) => speech(t) * 0.85)} height={160} />
+        <WaveRow label="centred" d={wavePath((t) => speech(t) * 0.85, 160)} height={160} />
         <p className="mono-label text-white/55">centred[n] = x[n] − mean · bias only, not acoustic noise</p>
       </div>
     );
@@ -230,7 +230,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
       <div className="flex h-full flex-col gap-4">
         <div className="relative flex min-h-0 flex-1 flex-col">
           <span className="mono-label absolute left-[76px] top-0 text-[var(--amber)]">+0.95 ceiling</span>
-          <WaveRow label="loud" d={wavePath((t) => speech(t) * 1.05)} height={170} />
+          <WaveRow label="loud" d={wavePath((t) => speech(t) * 1.05, 170)} height={170} />
           <span className="mono-label absolute bottom-0 left-[76px] text-[var(--amber)]">−0.95 ceiling</span>
           <span className="absolute inset-x-[76px] top-[14%] border-t border-dashed [border-color:color-mix(in_srgb,var(--amber)_70%,transparent)]" aria-hidden />
           <span className="absolute inset-x-[76px] bottom-[14%] border-t border-dashed [border-color:color-mix(in_srgb,var(--amber)_70%,transparent)]" aria-hidden />
@@ -240,7 +240,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
           <span className="h-px flex-1 bg-white/20" aria-hidden />
           <span className="font-mono text-[10px] text-white/60">consistent range, no clipping — scaling is not denoising</span>
         </div>
-        <WaveRow label="scaled" d={wavePath((t) => speech(t) * 0.72)} height={170} />
+        <WaveRow label="scaled" d={wavePath((t) => speech(t) * 0.72, 170)} height={170} />
       </div>
     );
   }
@@ -283,7 +283,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     return (
       <div className="flex h-full flex-col">
         <div className="relative min-h-0 flex-1">
-          <WaveRow label="audio" d={wavePath(speech)} height={200} />
+          <WaveRow label="audio" d={wavePath(speech, 200)} height={200} />
           {frames.map((_, i) => (
             <span
               key={i}
@@ -316,7 +316,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     return (
       <div className="flex h-full flex-col">
         <div className="relative min-h-0 flex-1">
-          <WaveRow label="frames" d={wavePath(speech)} height={200} />
+          <WaveRow label="frames" d={wavePath(speech, 200)} height={200} />
           <div className="absolute inset-y-0 flex" style={{ left: 76, right: 0 }} aria-hidden>
             {segs.map(([a, b, on], i) => (
               <span
@@ -389,10 +389,13 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
         </div>
         <div className="flex w-[74px] shrink-0 flex-col justify-between border-l border-white/15 pl-3">
           <span className="mono-label text-white/60">8 kHz</span>
-          <svg viewBox="0 0 60 60" className="h-14 w-full text-[var(--amber)]" aria-hidden>
-            <path d="M2 58 C 18 58 22 2 30 2 C 38 2 42 58 58 58" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-          <span className="mono-label text-white/60">Hann</span>
+          <div className="flex flex-col items-center gap-1.5">
+            <svg viewBox="0 0 60 60" className="h-14 w-full text-[var(--amber)]" aria-hidden>
+              <line x1="2" x2="58" y1="58" y2="58" stroke="rgba(244,241,234,0.2)" strokeDasharray="3 3" strokeWidth="1" />
+              <path d="M2 58 C 18 58 22 2 30 2 C 38 2 42 58 58 58" fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="mono-label text-white/60">Hann</span>
+          </div>
           <span className="mono-label text-white/60">0 Hz</span>
         </div>
       </div>
@@ -526,7 +529,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
 
   return (
     <div className="flex h-full flex-col gap-4">
-      <WaveRow label="mixed" d={wavePath((t) => speech(t) + Math.sin(t * Math.PI * 2 * 7) * 0.35)} height={130} />
+      <WaveRow label="mixed" d={wavePath((t) => speech(t) + Math.sin(t * Math.PI * 2 * 7) * 0.35, 130)} height={130} />
       <div className="flex items-center gap-3">
         <span className="font-mono text-[10px] text-white/60">attempted separation (SepFormer)</span>
         <span className="h-px flex-1 bg-white/20" aria-hidden />
@@ -535,8 +538,8 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
         </span>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
-        <WaveRow label="voice A" d={wavePath((t) => speech(t) * 0.8)} height={130} />
-        <WaveRow label="voice B" stroke="var(--amber)" d={wavePath((t) => Math.sin(t * Math.PI * 2 * 7) * 0.5 + Math.sin(t * Math.PI * 2 * 2) * 0.3)} height={130} />
+        <WaveRow label="voice A" d={wavePath((t) => speech(t) * 0.8, 130)} height={130} />
+        <WaveRow label="voice B" stroke="var(--amber)" d={wavePath((t) => Math.sin(t * Math.PI * 2 * 7) * 0.5 + Math.sin(t * Math.PI * 2 * 2) * 0.3, 130)} height={130} />
       </div>
       <p className="text-[12px] leading-snug text-white/60">
         SI-SDR improved on 2 of 3 pairs (+15.95, +7.86 dB) yet every full recovery failed the recognition
@@ -560,14 +563,24 @@ function DspVisual({ stageIndex }: { stageIndex: number }) {
   );
 }
 
-function Formula({ formula }: { formula: string }) {
+function Formula({ formula, featured = false }: { formula: string; featured?: boolean }) {
   const parts = formula.split("|").map((part) => part.trim()).filter(Boolean);
   return (
-    <div className="mt-3 space-y-1.5 border border-[var(--rule)] bg-[var(--paper-2)] px-4 py-3">
+    <div
+      className={
+        featured
+          ? "mt-4 flex min-h-[108px] flex-col justify-center space-y-2 border border-[var(--rule-strong)] border-l-[3px] border-l-[var(--signal-dim)] bg-[var(--paper-2)] px-6 py-5"
+          : "mt-3 space-y-1.5 border border-[var(--rule)] bg-[var(--paper-2)] px-4 py-3"
+      }
+    >
       {parts.map((part) => (
         <p
           key={part}
-          className="break-words text-center text-[14px] leading-relaxed text-[var(--ink-2)] sm:text-[15px]"
+          className={
+            featured
+              ? "break-words text-center text-[clamp(1.2rem,1.85vw,1.6rem)] leading-snug text-[var(--ink)]"
+              : "break-words text-center text-[14px] leading-relaxed text-[var(--ink-2)] sm:text-[15px]"
+          }
           style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic" }}
         >
           {part}
@@ -621,37 +634,45 @@ export function Dsp() {
     });
   };
 
+  const dspHeader = (
+    <StationHeader
+      index="04"
+      label="DSP engine"
+      title="Inside the DSP engine"
+      lede="Sixteen stages turn air pressure into a speaker timeline. Most of the work is careful conditioning and honest uncertainty, not a single model."
+    />
+  );
+
   return (
     <section
       id="dsp"
       ref={root}
-      className="wedge-pattern [background-attachment:fixed] border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 pb-16 pt-20 sm:px-8 sm:pt-28"
+      className={`wedge-pattern [background-attachment:fixed] border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 pb-16 sm:px-8 ${
+        reduced || !desktop ? "pt-20 sm:pt-28" : "pt-0"
+      }`}
     >
       <div className="mx-auto w-full max-w-[1280px]">
-        <StationHeader
-          index="04"
-          label="DSP engine"
-          title="Inside the DSP engine"
-          lede="Sixteen stages turn air pressure into a speaker timeline. Most of the work is careful conditioning and honest uncertainty, not a single model."
-        />
-
         {reduced || !desktop ? (
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {DSP_SUBSECTIONS.map((item) => (
-              <div key={item.id} className="plate-paper p-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="display text-[1.4rem] text-[var(--ink)]">{item.title}</h3>
-                  <span className="mono-label text-[var(--muted)]">{item.num}</span>
+          <>
+            {dspHeader}
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {DSP_SUBSECTIONS.map((item) => (
+                <div key={item.id} className="plate-paper p-4">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="display text-[1.4rem] text-[var(--ink)]">{item.title}</h3>
+                    <span className="mono-label text-[var(--muted)]">{item.num}</span>
+                  </div>
+                  <p className="mt-2 text-[12.5px] leading-snug text-[var(--ink-2)]">{item.summary}</p>
+                  {item.formula ? <Formula formula={item.formula} /> : null}
                 </div>
-                <p className="mt-2 text-[12.5px] leading-snug text-[var(--ink-2)]">{item.summary}</p>
-                {item.formula ? <Formula formula={item.formula} /> : null}
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </>
         ) : (
-          <div ref={walk} className="relative mt-6" style={{ height: "300vh" }}>
-            <div className="sticky top-0 flex h-[100svh] flex-col justify-center pb-8 pt-20">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div ref={walk} className="relative" style={{ height: "300vh" }}>
+            <div className="sticky top-0 flex h-[100svh] flex-col justify-center pb-6 pt-16">
+              {dspHeader}
+              <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1">
                   {DSP_SUBSECTIONS.map((item, index) => (
                     <button
@@ -688,7 +709,7 @@ export function Dsp() {
                 </div>
               </div>
 
-              <div className="grid h-[min(470px,58vh)] gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
+              <div className="grid h-[min(460px,54vh)] gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
                 <DspVisual stageIndex={active} />
 
                 <div className="flex min-h-0 flex-col">
@@ -701,8 +722,8 @@ export function Dsp() {
                         STAGE {String(active + 1).padStart(2, "0")} / {DSP_SUBSECTIONS.length} · {group}
                       </span>
                     </div>
-                    {stage.formula ? <Formula formula={stage.formula} /> : null}
-                    <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--ink-2)]">
+                    {stage.formula ? <Formula formula={stage.formula} featured /> : null}
+                    <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--ink-2)]">
                       {stage.summary}
                     </p>
                     {stage.details ? (

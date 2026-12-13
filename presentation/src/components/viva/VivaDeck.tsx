@@ -227,7 +227,7 @@ export function VivaDeck() {
             <span className="mono-label text-white/55">
               {STATIONS[active].num} / {String(STATIONS.length).padStart(2, "0")}
             </span>
-            <span className="mono-label hidden text-white/55 lg:inline">Viva · 10-20 min</span>
+            <span className="mono-label hidden text-white/55 xl:inline">Viva · 10-20 min</span>
           </div>
         </div>
         <div className="h-[2px] w-full bg-white/10" aria-hidden>

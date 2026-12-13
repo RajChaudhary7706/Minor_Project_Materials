@@ -143,7 +143,7 @@ export function Knowledge() {
                     <text
                       x={node.x}
                       y={node.y - 4}
-                      textAnchor="middle"
+                      textAnchor={node.x < 18 ? "start" : node.x > 82 ? "end" : "middle"}
                       fontSize={3}
                       fill="var(--ink)"
                       fontFamily="var(--font-mono)"
