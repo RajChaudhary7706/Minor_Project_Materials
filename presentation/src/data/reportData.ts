@@ -436,25 +436,25 @@ export const ARCHITECTURE_NODES: ArchitectureNode[] = [
   {
     id: "storage",
     area: "D. Knowledge & Storage",
-    title: "11-Entity Graph, Summaries & Change Log",
-    status: "Experimental / Partial",
-    summary: "Models Workspaces, Projects, Speakers, Sessions, Utterances, Content Units, Edges, Change Log, and Summaries.",
+    title: "13-Table SQLite Store, Graph & Change Log",
+    status: "Implemented",
+    summary: "Persists Workspaces, Projects, Speakers, Sessions, Utterances, Content Units, Edges, Change Log, Summaries, DSP Artifacts, and Pipeline Runs.",
     details: [
-      "Active integration runtime uses in-memory/mock persistence",
-      "SQLite v1 exists as a reference migration for legacy models",
-      "PostgreSQL + pgvector (HNSW) is documented target architecture, not deployed",
+      "13-table SQLite database active by default in the unified runtime",
+      "In-memory mock store retained for fast isolated unit tests",
+      "PostgreSQL + pgvector (HNSW) is the future multi-tenant scale-up target",
     ],
   },
   {
     id: "interfaces",
     area: "E. Application Interfaces",
-    title: "Web UI, FastAPI, CLI & Static DSP Viewers",
+    title: "Connected Web UI, FastAPI, CLI/TUI & DSP Viewers",
     status: "Implemented",
-    summary: "Exposes REST endpoints, Next.js workspace/session views, CLI pipeline commands, and standalone recording/overlap HTML labs.",
+    summary: "Exposes FastAPI REST/SSE endpoints, connected React web workspace, interactive CLI & Terminal UI (TUI), and static DSP viewers.",
     details: [
-      "FastAPI composition root on :8005 with /api/docs",
-      "Next.js 16 frontend on :3000 (dev server verified; prod TS errors unresolved)",
-      "Static DSP viewer & overlap lab served on :5092",
+      "FastAPI REST/SSE backend serving unified pipeline & RAG endpoints",
+      "Connected React Web UI with audio playback & timestamped citations",
+      "Interactive CLI, Terminal UI (TUI), and static DSP recording/overlap viewers",
     ],
   },
 ];
@@ -472,7 +472,7 @@ export const MODULE_CONTRACTS = [
       "provenance / confidence_metadata: native vs acoustic origin",
     ],
     honesty:
-      "Contract is defined and shared on integrate/unified-pipeline, though HANDOFF.md notes live end-to-end DSP-to-AI adapter wiring in the active composition root is still pending.",
+      "Contract is wired and active on integrate/unified-pipeline; skipped automatically when native Meet .vtt/.json transcripts or text enter directly.",
   },
   {
     name: "KnowledgePayload",
@@ -486,6 +486,6 @@ export const MODULE_CONTRACTS = [
       "citations[]: source utterance IDs & verbatim quote spans",
     ],
     honesty:
-      "Defines AI-to-database hand-off; active API runtime persists to mock storage and JSON snapshots rather than deployed PostgreSQL/pgvector.",
+      "Persisted into the 13-table SQLite Knowledge Store by default; PostgreSQL + pgvector HNSW is the future cloud scale-up target.",
   },
 ];

@@ -35,6 +35,41 @@ export const EXP2_ROBUSTNESS = [
   },
 ];
 
+export const AMI_CORPUS_BENCHMARKS = [
+  {
+    recording: "AMI ES2005a (150 s, 4 spk)",
+    system: "Sherpa (pyannote 3.0 + TitaNet)",
+    zeroCollarDER: 30.45,
+    collar250msDER: 18.10,
+    runtime: "16.24 s",
+    highlight: false,
+  },
+  {
+    recording: "AMI ES2005a (150 s, 4 spk)",
+    system: "NVIDIA Nemotron-3 (v3-offline)",
+    zeroCollarDER: 18.93,
+    collar250msDER: 10.53,
+    runtime: "5.87 s (2.77×)",
+    highlight: true,
+  },
+  {
+    recording: "AMI ES2002a (150 s, 4 spk)",
+    system: "Sherpa (default, thresh 0.9)",
+    zeroCollarDER: 26.87,
+    collar250msDER: 18.76,
+    runtime: "17.78 s",
+    highlight: true,
+  },
+  {
+    recording: "AMI ES2002a (150 s, 4 spk)",
+    system: "Nemotron-3 (tuned / offline)",
+    zeroCollarDER: 30.01,
+    collar250msDER: 21.75,
+    runtime: "—",
+    highlight: false,
+  },
+];
+
 export const EXP4_DIARIZER_COMPARISON = [
   {
     recording: "ES2002a (150 s dev clip)",
@@ -175,10 +210,10 @@ export const VERIFICATION_STATS = {
     note: "2 optional SciPy-dependent imports blocked in initial environment; resolved and tests passed in isolated environment with SciPy.",
   },
   tests: {
-    passed: 460,
+    passed: 497,
     skipped: 7,
-    failed: 1,
-    note: "1 known pre-existing failure in query-intent mock-LLM test (also existed on AI_Layer prior to integration).",
+    failed: 16,
+    note: "16 failures localized to tests/viewer/ & tests/experiments/ config-path assumptions and 2 mock/config assertions; core dsp, database, integration, and api_cli suites covered.",
   },
   apiRoutes: [
     "Root (/)",

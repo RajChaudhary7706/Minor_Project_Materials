@@ -21,7 +21,7 @@ const STATIONS = [
   { id: "knowledge", num: "06", label: "Knowledge" },
   { id: "evidence", num: "07", label: "Evidence" },
   { id: "limits", num: "08", label: "Limits" },
-  { id: "close", num: "09", label: "Close" },
+  { id: "close", num: "09", label: "Thank You" },
 ];
 
 function SignalMark() {
@@ -54,7 +54,10 @@ export function VivaDeck() {
         }
         setActive(next);
         const openEl = document.getElementById("open");
-        setShowChrome(openEl ? openEl.getBoundingClientRect().bottom <= 72 : true);
+        const closeEl = document.getElementById("close");
+        const pastOpen = openEl ? openEl.getBoundingClientRect().bottom <= 72 : true;
+        const beforeClose = closeEl ? closeEl.getBoundingClientRect().top > marker : true;
+        setShowChrome(pastOpen && beforeClose);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       });
@@ -196,7 +199,7 @@ export function VivaDeck() {
       </a>
 
       {showChrome && (
-        <header className="plate chrome-in fixed inset-x-0 top-0 z-50">
+        <header id="viva-navbar" className="plate chrome-in fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 text-[var(--paper)]">
             <SignalMark />

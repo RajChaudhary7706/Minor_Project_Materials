@@ -136,12 +136,12 @@ export const DSP_SUBSECTIONS: DspStageInfo[] = [
   {
     id: "clustering",
     num: "12.13",
-    title: "Complete-Linkage Hierarchical Clustering",
+    title: "Diarization Backends & Clustering",
     formula: "d(a, b) = 1 − (a · b) / (‖a‖ × ‖b‖)",
     summary:
-      "L2-normalizes embeddings and groups segments by cosine distance via complete-linkage agglomerative clustering.",
+      "Default Sherpa backend (pyannote 3.0 + TitaNet-small + cosine complete-linkage clustering); optional NVIDIA Nemotron-3 GGUF predicts up to 8 speaker channels directly on CPU.",
     caveat:
-      "A high distance threshold over-merges distinct speakers; a low threshold over-splits one speaker. Thresholds are development-tuned, not universal confidence scores.",
+      "A high distance threshold over-merges distinct speakers; a low threshold over-splits one speaker. Outputs stay anonymous (SPEAKER_00, SPEAKER_01).",
   },
   {
     id: "timeline",
@@ -168,9 +168,9 @@ export const DSP_SUBSECTIONS: DspStageInfo[] = [
     num: "12.16",
     title: "Experimental Overlap Separation",
     summary:
-      "Tests source separation (e.g., SepFormer) combined with voice matching and a conservative recognition-confidence gate.",
+      "Tests SepFormer source separation combined with voice matching and a shared-peak normalization fix (peak ~35.5 → 0.98) before the recognition-confidence gate.",
     caveat:
-      "Experimental only: in controlled tests, all 3 full recovery attempts failed the recognition-confidence gate despite positive SI-SDR on two pairs.",
+      "Experimental only: fixing unnormalized output amplitude improved confirmed overlap gate passes from 0/3 to 2/3 (false accepts 2/9 → 1/9), though mixed clips still challenge ASR.",
   },
 ];
 
@@ -194,12 +194,12 @@ export const AI_STAGES = [
     inputs: ["Timestamped WAV clips + speaker labels", "Direct text / JSON / speaker-prefixed transcript"],
     operations: [
       "Sort segments chronologically by start_time & validate intervals",
-      "Transcribe each clip via provider protocol",
+      "Transcribe clips (cached by audio SHA-256) or parse native Meet .vtt/.json transcripts directly",
       "Stitch adjacent utterances from the same speaker while preserving overlap flags",
       "Emit canonical transcript object",
     ],
-    providers: ["Mock STT", "OpenAI-compatible", "Gemini", "Faster-Whisper", "Local Whisper"],
-    honestyNote: "Provider interfaces are documented and abstracted; not every provider is identically wired in the active API runtime.",
+    providers: ["Gemini (rotation)", "OpenAI", "Groq", "Deepgram", "Faster-Whisper", "Ollama", "Offline Mock ($0)"],
+    honestyNote: "Supports cloud APIs (Gemini with automatic rate-limit model rotation), local models (faster-whisper, ollama), and offline $0 deterministic mocks.",
   },
   {
     stage: 2,
@@ -240,8 +240,8 @@ export const AI_STAGES = [
       "Update unit status (active, superseded, retracted, flagged)",
       "Write immutable change_log audit entry (entity_type, entity_id, field, old, new, confidence, reasoning, timestamp)",
     ],
-    providers: ["In-memory Mock Graph (active)", "PostgreSQL + pgvector (target)"],
-    honestyNote: "Active integration runtime persists to mock storage; cross-session memory can reset across process restarts until durable DB is wired.",
+    providers: ["13-Table SQLite (active)", "In-Memory Mock (tests)", "PostgreSQL + pgvector (future)"],
+    honestyNote: "Active runtime persists all 13 tables in SQLite by default; PostgreSQL + pgvector is the future multi-tenant scale-up target.",
   },
   {
     stage: 5,

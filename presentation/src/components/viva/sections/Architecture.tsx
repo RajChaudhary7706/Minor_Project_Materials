@@ -23,26 +23,26 @@ const FLOW: FlowStep[] = [
   {
     area: "A",
     label: "Capture",
-    line: "Meeting audio, a transcript, or a Google Meet artifact enters unchanged.",
-    points: ["Raw WAV/media, Meet artifact, or text/JSON transcript", "Original recording preserved alongside processing copies"],
+    line: "Dual entry: raw audio enters DSP, while Meet transcripts (.vtt/.json) or text skip DSP & STT.",
+    points: ["Raw WAV/media preserved unmodified alongside processing copies", "Native Meet .vtt/.json or text bypasses acoustic DSP & STT"],
   },
   {
     area: "B",
     label: "Condition",
-    line: "Mono, 16 kHz, DC removed, peak-normalised, anti-aliased on downsample.",
+    line: "Mono, 16 kHz, DC removed, peak-normalised (0.95), anti-aliased on downsample.",
     points: ["DC offset removed; peak normalised to 0.95", "Anti-aliased polyphase resampling — normalising is not denoising"],
   },
   {
     area: "B",
     label: "Diarize",
-    line: "VAD, speaker embeddings, complete-linkage clustering, overlap flags.",
-    points: ["192-D/512-D embeddings, cosine-distance clustering", "Overlap kept as explicit uncertainty, never hidden"],
+    line: "Sherpa (pyannote 3.0 + TitaNet) or optional Nemotron-3, plus explicit overlap flags.",
+    points: ["Anonymous labels (SPEAKER_00…); never guesses real names", "Overlap intervals flagged (is_overlap = True) and clips cut"],
   },
   {
     area: "C",
     label: "Transcribe",
-    line: "Timestamped clips become speaker-attributed utterances.",
-    points: ["Whisper / Faster-Whisper or mock STT by provider", "Adjacent same-speaker turns stitched, timestamps kept"],
+    line: "Timestamped clips become utterances (cached by audio SHA-256), or native text is parsed.",
+    points: ["Whisper / Faster-Whisper / cloud STT with SHA-256 audio cache", "Adjacent same-speaker turns stitched, timestamps preserved"],
   },
   {
     area: "C",
@@ -71,8 +71,8 @@ const FLOW: FlowStep[] = [
   {
     area: "D",
     label: "Retrieve",
-    line: "Similarity × recency × status, then edge traversal.",
-    points: ["Superseded records down-weighted (0.3), retracted dropped", "Edges followed to the decision that replaced another"],
+    line: "Lexical, keyword, entity & intent scoring weighted by status, then edge traversal.",
+    points: ["ACTIVE = 1.0, FLAGGED = 0.70, SUPERSEDED = 0.35, RETRACTED = 0.0", "Edges followed to the decision that replaced another"],
   },
   {
     area: "E",
@@ -281,9 +281,9 @@ function StepVisual({ active }: { active: number }) {
             <text x="52" y="70" textAnchor="middle" fontSize="9" fontFamily="monospace" fill="var(--paper)">QUERY</text>
             <path d="M92 66 L124 66" stroke="var(--signal-dim)" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
             <rect x="128" y="28" width="134" height="76" rx="2" fill="none" stroke="var(--signal-dim)" />
-            <text x="195" y="48" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="var(--ink)">SIMILARITY × RECENCY</text>
+            <text x="195" y="48" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="var(--ink)">LEXICAL + KEYWORD</text>
             <text x="195" y="64" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="var(--ink)">× STATUS WEIGHT</text>
-            <text x="195" y="84" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="var(--amber)">superseded = 0.3</text>
+            <text x="195" y="84" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="var(--amber)">superseded = 0.35</text>
             <path d="M264 66 L294 66" stroke="var(--signal-dim)" strokeWidth="1.5" markerEnd="url(#arch-arrow)" />
             <circle cx="322" cy="48" r="10" fill="none" stroke="var(--muted)" strokeDasharray="2 2" />
             <line x1="332" y1="48" x2="366" y2="74" stroke="var(--signal-dim)" strokeWidth="1.5" />
@@ -592,9 +592,9 @@ const archHeader = (
       one signal
     </h2>
     <p className="mt-3 max-w-[44ch] text-[14.5px] leading-relaxed text-[var(--muted)]">
-      The system is decoupled at two contracts, so the acoustic engine, the
-      language pipeline and the knowledge store can be tested and replaced
-      independently.
+      Decoupled, skippable-DSP architecture: raw audio enters DSP first, while
+      native Meet transcripts skip straight to the 6-stage AI pipeline and
+      13-table SQLite store.
     </p>
   </header>
 );
@@ -731,8 +731,8 @@ export function Architecture() {
             </p>
             <p className="mt-1 text-[12px] leading-snug text-[var(--muted)]">
               {isClip
-                ? "Timestamp-preserving clips, speaker labels and overlap flags. Live adapter wiring is still pending."
-                : "Units, edges, citations and change log. Active runtime persists to mock storage."}
+                ? "Timestamp-preserving 16 kHz clips, anonymous speaker labels & overlap flags; skipped when native transcripts enter."
+                : "Units, edges, citations & change log persisted to the 13-table SQLite store by default."}
             </p>
           </div>
         );

@@ -81,7 +81,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
           className="mx-auto mt-4 max-w-[96ch] text-[clamp(0.78rem,1.15vw,0.95rem)] leading-relaxed text-[var(--amber-soft)]"
           data-entry-panel
         >
-          Integrated DSP Diarization, 6-Layer AI Extraction &amp; Evidence-Linked RAG
+          Integrated DSP Diarization, 6-Stage AI Extraction &amp; Evidence-Linked RAG
           <span className="mx-2 text-white/50" aria-hidden>
             |
           </span>
@@ -107,7 +107,7 @@ export function Open({ onBegin }: { onBegin: () => void }) {
           </div>
           <div className="space-y-2 sm:justify-self-end sm:text-left" data-entry-panel>
             <p className="text-[14px] leading-snug sm:text-[15px]">
-              <span className="font-semibold">Supervisor:</span> Anurag Singh
+              <span className="font-semibold">Supervisor:</span> Dr. Anurag Singh (ECE)
             </p>
             <p className="text-[14px] leading-snug sm:text-[15px]">
               <span className="font-semibold">Date:</span>{" "}

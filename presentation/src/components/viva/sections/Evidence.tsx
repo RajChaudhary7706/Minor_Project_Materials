@@ -2,42 +2,26 @@
 
 import React, { useEffect, useRef } from "react";
 import {
+  AMI_CORPUS_BENCHMARKS,
   EXP1_ANNOTATED_MEETING,
   EXP2_ROBUSTNESS,
   EXP5_NOTSOFAR,
 } from "@/data/experimentsAndVerification";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { registerGsap, useReducedMotion, useStationReveal } from "../motion";
-import { StationHeader } from "../ui";
+import { Readout, StationHeader } from "../ui";
 
-function Track({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="relative h-7 flex-1 border-l border-[var(--rule-strong)] bg-[rgba(20,22,26,0.04)]">
-      {[0, 25, 50, 75, 100].map((tick) => (
-        <span
-          key={tick}
-          aria-hidden
-          className="absolute inset-y-0 w-px bg-[var(--rule)]"
-          style={{ left: `${tick}%` }}
-        />
-      ))}
-      {children}
-    </div>
-  );
+interface ScoreRow {
+  group: string;
+  system: string;
+  zeroCollarDER: number;
+  collar250msDER: number | null;
+  note: string;
+  tone: "signal" | "ink" | "muted";
 }
 
-function Scale({ max, unit = "% DER" }: { max: number; unit?: string }) {
-  return (
-    <div className="mt-2 flex items-center justify-between border-t border-[var(--rule)] pt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--muted)]">
-      <span>0</span>
-      <span>{max / 2}</span>
-      <span>
-        {max} {unit}
-      </span>
-    </div>
-  );
-}
+const SHARED_MAX_DER = 50;
+const PROBE_MAX_DER = 15;
 
 export function Evidence() {
   const reduced = useReducedMotion();
@@ -52,190 +36,274 @@ export function Evidence() {
         gsap.from(bar, {
           scaleX: 0,
           transformOrigin: "left center",
-          duration: 1.1,
+          duration: 0.9,
           ease: "expo.out",
           scrollTrigger: { trigger: bar, start: "top 90%", once: true },
-        });
-      });
-      gsap.utils.toArray<HTMLElement>("[data-dot]").forEach((dot, index) => {
-        gsap.from(dot, {
-          scale: 0,
-          duration: 0.6,
-          delay: 0.25 + (index % 3) * 0.12,
-          ease: "expo.out",
-          scrollTrigger: { trigger: dot, start: "top 92%", once: true },
         });
       });
     }, root);
     return () => context.revert();
   }, [reduced]);
 
-  const exp1Max = 52;
-  const exp2Max = 12;
-  const exp5Max = 50;
+  const rows: ScoreRow[] = [
+    {
+      group: "AMI ES2005a · 150 s, 4 spk",
+      system: AMI_CORPUS_BENCHMARKS[1].system,
+      zeroCollarDER: AMI_CORPUS_BENCHMARKS[1].zeroCollarDER,
+      collar250msDER: AMI_CORPUS_BENCHMARKS[1].collar250msDER,
+      note: AMI_CORPUS_BENCHMARKS[1].runtime,
+      tone: "signal",
+    },
+    {
+      group: "AMI ES2005a · 150 s, 4 spk",
+      system: AMI_CORPUS_BENCHMARKS[0].system,
+      zeroCollarDER: AMI_CORPUS_BENCHMARKS[0].zeroCollarDER,
+      collar250msDER: AMI_CORPUS_BENCHMARKS[0].collar250msDER,
+      note: AMI_CORPUS_BENCHMARKS[0].runtime,
+      tone: "ink",
+    },
+    {
+      group: "AMI ES2002a · 150 s, 4 spk",
+      system: AMI_CORPUS_BENCHMARKS[2].system,
+      zeroCollarDER: AMI_CORPUS_BENCHMARKS[2].zeroCollarDER,
+      collar250msDER: AMI_CORPUS_BENCHMARKS[2].collar250msDER,
+      note: AMI_CORPUS_BENCHMARKS[2].runtime,
+      tone: "signal",
+    },
+    {
+      group: "AMI ES2002a · 150 s, 4 spk",
+      system: AMI_CORPUS_BENCHMARKS[3].system,
+      zeroCollarDER: AMI_CORPUS_BENCHMARKS[3].zeroCollarDER,
+      collar250msDER: AMI_CORPUS_BENCHMARKS[3].collar250msDER,
+      note: "quiet-speech miss",
+      tone: "ink",
+    },
+    {
+      group: "Exp 1 · Annotated 30 s, 2 spk",
+      system: EXP1_ANNOTATED_MEETING[1].method,
+      zeroCollarDER: EXP1_ANNOTATED_MEETING[1].zeroCollarDER,
+      collar250msDER: EXP1_ANNOTATED_MEETING[1].collar250msDER,
+      note: "OURS",
+      tone: "signal",
+    },
+    {
+      group: "Exp 1 · Annotated 30 s, 2 spk",
+      system: EXP1_ANNOTATED_MEETING[0].method,
+      zeroCollarDER: EXP1_ANNOTATED_MEETING[0].zeroCollarDER,
+      collar250msDER: EXP1_ANNOTATED_MEETING[0].collar250msDER,
+      note: "BASELINE",
+      tone: "muted",
+    },
+    {
+      group: "Exp 5 · NOTSOFAR 10 s, 7-ch mean",
+      system: "Nemotron · 7-ch mean",
+      zeroCollarDER: EXP5_NOTSOFAR[1].nemotronDER,
+      collar250msDER: null,
+      note: "9.91% on ch 0",
+      tone: "signal",
+    },
+    {
+      group: "Exp 5 · NOTSOFAR 10 s, 7-ch mean",
+      system: "Sherpa · 7-ch mean",
+      zeroCollarDER: EXP5_NOTSOFAR[1].sherpaDER,
+      collar250msDER: null,
+      note: "18.87% on ch 0",
+      tone: "ink",
+    },
+    {
+      group: "Exp 5 · NOTSOFAR 10 s, 7-ch mean",
+      system: "Single-speaker fallback",
+      zeroCollarDER: EXP5_NOTSOFAR[1].singleSpeakerDER,
+      collar250msDER: null,
+      note: "floor",
+      tone: "muted",
+    },
+  ];
 
   return (
     <section
       id="evidence"
       ref={root}
-      className="wedge-pattern flex min-h-[100svh] flex-col justify-center border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 py-20 sm:px-8 sm:py-28"
+      className="wedge-pattern flex min-h-[100svh] flex-col justify-center border-b border-[var(--rule-strong)] bg-[var(--paper)] px-5 pb-8 pt-16 sm:px-8"
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <StationHeader
           index="07"
           label="Evidence"
-          title="What was actually measured"
-          lede="Four small recordings, printed with their scope. DER measures speaker timing and attribution, never word accuracy."
+          title="Pipeline benchmark results"
+          lede="Measured locally on CPU using our interval-exact, permutation-invariant scorer. Lower DER is better; DER measures speaker timing and attribution, never word accuracy."
         />
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-12">
-          <div className="plate-paper p-5 lg:col-span-7" data-reveal>
-            <h3 className="display mt-1 text-[clamp(1.5rem,2.4vw,2rem)] text-[var(--ink)]">
-              Diarization error, same reference
-            </h3>
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="mono-label text-[var(--muted)]">Exp 1 · annotated meeting</p>
-              <div className="flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--muted)]">
+        {/* Compact headline readouts */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-3" data-reveal>
+          <div className="plate-paper px-4 py-2.5">
+            <Readout
+              label="AMI ES2005a · Best DER"
+              value={`${AMI_CORPUS_BENCHMARKS[1].zeroCollarDER.toFixed(2)}%`}
+              unit="0 ms · 5.87 s CPU"
+            />
+          </div>
+          <div className="plate-paper px-4 py-2.5">
+            <Readout
+              label="AMI ES2002a · Default Kept"
+              value={`${AMI_CORPUS_BENCHMARKS[2].zeroCollarDER.toFixed(2)}%`}
+              unit="Sherpa default"
+            />
+          </div>
+          <div className="plate-paper px-4 py-2.5">
+            <Readout
+              label="Exp 1 · Learned Diarizer"
+              value={`${EXP1_ANNOTATED_MEETING[1].zeroCollarDER.toFixed(2)}%`}
+              unit="0.00% at ±250 ms"
+            />
+          </div>
+        </div>
+
+        {/* Main single-viewport 8/4 split */}
+        <div className="mt-4 grid gap-4 lg:grid-cols-12">
+          {/* Unified Diarization Scoreboard */}
+          <div className="plate-paper p-4 lg:col-span-8" data-reveal>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule-strong)] pb-2.5">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="display text-[clamp(1.25rem,2vw,1.6rem)] text-[var(--ink)]">
+                  Diarization benchmarks (0–50% DER)
+                </h3>
+                <span className="mono-label text-[var(--muted)]">lower is better</span>
+              </div>
+              <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2 w-4 bg-[var(--ink)]" aria-hidden /> 0 ms collar
+                  <span className="inline-block h-2 w-3 bg-[var(--signal)]" aria-hidden /> Best in clip
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-3 w-[2px] bg-[var(--signal-dim)]" aria-hidden /> 250 ms
+                  <span className="inline-block h-2 w-3 bg-[var(--ink)]" aria-hidden /> Comparison
                 </span>
               </div>
             </div>
 
-            <div className="mt-5 space-y-6">
-              {EXP1_ANNOTATED_MEETING.map((row, index) => (
-                <div key={row.method}>
-                  <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                    <p className="text-[12px] leading-none text-[var(--ink-2)]">{row.method}</p>
-                    <p className="mono-readout text-[13px] text-[var(--ink)]">
-                      {row.zeroCollarDER.toFixed(2)}
-                      <span className="ml-1 text-[10px] text-[var(--muted)]">/ {row.collar250msDER.toFixed(2)}%</span>
-                    </p>
+            <div className="hidden border-b border-[var(--rule)] py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)] md:grid md:grid-cols-[minmax(0,1.35fr)_minmax(0,1.15fr)_72px_128px] md:gap-3">
+              <span>Clip &amp; System</span>
+              <span>0 ms Collar DER</span>
+              <span className="text-right">±250 ms</span>
+              <span className="text-right">Runtime / Scope</span>
+            </div>
+
+            <div className="divide-y divide-[var(--rule)]">
+              {rows.map((row, index) => {
+                const showGroup = index === 0 || rows[index - 1].group !== row.group;
+                const barColor =
+                  row.tone === "signal"
+                    ? "var(--signal)"
+                    : row.tone === "ink"
+                      ? "var(--ink)"
+                      : "var(--rule-strong)";
+
+                return (
+                  <div key={`${row.group}-${row.system}`}>
+                    {showGroup && (
+                      <div className="bg-[var(--paper-2)] px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.13em] text-[var(--ink-2)]">
+                        {row.group}
+                      </div>
+                    )}
+                    <div className="grid items-center gap-1.5 py-1.5 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1.15fr)_72px_128px] md:gap-3">
+                      <p
+                        className={`truncate text-[12.5px] leading-snug ${
+                          row.tone === "signal" ? "font-semibold text-[var(--ink)]" : "text-[var(--ink-2)]"
+                        }`}
+                        title={row.system}
+                      >
+                        {row.system}
+                      </p>
+
+                      <div className="flex items-center gap-2.5">
+                        <div className="relative h-4 flex-1 bg-[rgba(20,22,26,0.06)]">
+                          <div
+                            data-bar
+                            className="absolute inset-y-0.5 left-0"
+                            style={{
+                              width: `${Math.min(100, (row.zeroCollarDER / SHARED_MAX_DER) * 100).toFixed(2)}%`,
+                              background: barColor,
+                            }}
+                          />
+                        </div>
+                        <span className="mono-readout w-[50px] shrink-0 text-right text-[12.5px] font-medium text-[var(--ink)]">
+                          {row.zeroCollarDER.toFixed(2)}%
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between md:block md:text-right">
+                        <span className="mono-label text-[var(--muted)] md:hidden">±250 ms</span>
+                        <span className="mono-readout text-[12px] text-[var(--muted)]">
+                          {row.collar250msDER !== null ? `${row.collar250msDER.toFixed(2)}%` : "—"}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between md:block md:text-right">
+                        <span className="mono-label text-[var(--muted)] md:hidden">Scope</span>
+                        <span className="mono-label whitespace-nowrap text-[9.5px] text-[var(--muted)]">
+                          {row.note}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Track>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right column: Robustness Probes + Reading Guide */}
+          <div className="flex flex-col gap-4 lg:col-span-4">
+            <div className="plate-paper p-4" data-reveal>
+              <div className="flex items-baseline justify-between gap-2 border-b border-[var(--rule)] pb-2">
+                <h3 className="display text-[clamp(1.2rem,1.8vw,1.5rem)] text-[var(--ink)]">
+                  Robustness probes
+                </h3>
+                <span className="mono-label text-[var(--muted)]">Exp 2 · 0–15%</span>
+              </div>
+
+              <div className="mt-3 space-y-2.5">
+                {EXP2_ROBUSTNESS.map((probe) => (
+                  <div key={probe.probe}>
+                    <div className="mb-1 flex items-baseline justify-between gap-2">
+                      <span className="text-[12px] text-[var(--ink-2)]">{probe.shortLabel}</span>
+                      <span className="mono-readout shrink-0 text-[12.5px] font-medium text-[var(--ink)]">
+                        {probe.der.toFixed(2)}%
+                      </span>
+                    </div>
+                    <div className="relative h-3 bg-[rgba(20,22,26,0.06)]">
                       <div
                         data-bar
-                        className="absolute inset-y-[7px] left-0"
-                        style={{
-                          width: `${((row.zeroCollarDER / exp1Max) * 100).toFixed(2)}%`,
-                          background: index === 0 ? "var(--ink)" : "var(--signal)",
-                        }}
+                        className="absolute inset-y-0.5 left-0 bg-[var(--signal-dim)]"
+                        style={{ width: `${((probe.der / PROBE_MAX_DER) * 100).toFixed(2)}%` }}
                       />
-                      <div
-                        data-dot
-                        className="absolute top-1/2 h-4 w-[2px] -translate-y-1/2 bg-[var(--signal-dim)]"
-                        style={{ left: `${((row.collar250msDER / exp1Max) * 100).toFixed(2)}%` }}
-                        title={`250 ms collar: ${row.collar250msDER}%`}
-                      />
-                    </Track>
-                    <span className="mono-label w-[40px] shrink-0 text-[var(--muted)]">
-                      {index === 0 ? "BASE" : "OURS"}
-                    </span>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            <Scale max={52} />
-            <p className="mono-label mt-2 text-[var(--muted)]">
-              Scope · one annotated 30 s meeting, two speakers, overlap present · DER · lower is better
-            </p>
-          </div>
-
-          <div className="plate-paper p-5 lg:col-span-5" data-reveal>
-            <h3 className="display mt-1 text-[clamp(1.5rem,2.4vw,2rem)] text-[var(--ink)]">
-              The number holds
-            </h3>
-            <p className="mono-label mt-2 text-[var(--muted)]">Exp 2 · robustness probes</p>
-            <div className="mt-5 space-y-5">
-              {EXP2_ROBUSTNESS.map((probe) => (
-                <div key={probe.probe}>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[12px] leading-none text-[var(--ink-2)]">{probe.shortLabel}</p>
-                    <p className="mono-readout text-[13px] text-[var(--ink)]">{probe.der.toFixed(2)}%</p>
-                  </div>
-                  <div className="mt-1.5 flex items-center">
-                    <Track>
-                      <div
-                        className="absolute left-0 top-1/2 h-px bg-[var(--rule-strong)]"
-                        style={{ width: `${((probe.der / exp2Max) * 100).toFixed(2)}%` }}
-                      />
-                      <div
-                        data-dot
-                        className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--paper)] bg-[var(--signal-dim)]"
-                        style={{ left: `${((probe.der / exp2Max) * 100).toFixed(2)}%` }}
-                      />
-                    </Track>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <Scale max={12} />
-            <p className="mono-label mt-2 text-[var(--muted)]">
-              Scope · 30 s probes, two speaker labels · development inputs · DER %
-            </p>
-          </div>
-
-          <div className="plate-paper p-5 lg:col-span-7" data-reveal>
-            <h3 className="display mt-1 text-[clamp(1.5rem,2.4vw,2rem)] text-[var(--ink)]">
-              Seven-channel mean
-            </h3>
-            <p className="mono-label mt-2 text-[var(--muted)]">Exp 5 · NOTSOFAR desktop check</p>
-            <div className="mt-5 space-y-4">
-              {[
-                { label: "Nemotron · 7-ch mean", value: EXP5_NOTSOFAR[1].nemotronDER, detail: "9.91 on channel 0" },
-                { label: "Sherpa · 7-ch mean", value: EXP5_NOTSOFAR[1].sherpaDER, detail: "18.87 on channel 0" },
-                { label: "Single-speaker", value: EXP5_NOTSOFAR[1].singleSpeakerDER, detail: "same on both" },
-              ].map((row, index) => (
-                <div key={row.label} className="grid grid-cols-[150px_minmax(0,1fr)_52px] items-center gap-2">
-                  <p className="text-[12px] leading-none text-[var(--ink-2)]">{row.label}</p>
-                  <Track>
-                    <div
-                      data-bar
-                      className="absolute inset-y-[7px] left-0"
-                      style={{
-                        width: `${((row.value / exp5Max) * 100).toFixed(2)}%`,
-                        background: index === 0 ? "var(--signal)" : index === 1 ? "var(--ink)" : "var(--rule-strong)",
-                      }}
-                    />
-                  </Track>
-                  <p className="mono-readout text-right text-[12px] text-[var(--ink)]">{row.value.toFixed(2)}%</p>
-                </div>
-              ))}
-            </div>
-            <Scale max={50} />
-            <p className="mono-label mt-2 text-[var(--muted)]">
-              Scope · 10 s CSS desktop check · not an official submission · no WER or tcpWER claimed
-            </p>
-          </div>
-
-          <div className="flex flex-col justify-between border border-[var(--rule-strong)] p-5 lg:col-span-5" data-reveal>
-            <div>
-              <p className="mono-label text-[var(--muted)]">How to read these</p>
-              <ul className="mt-3 space-y-3">
-                {[
-                  "DER is timing and attribution error, not accuracy. It is never converted to WER.",
-                  "The collar changes the number. Print it beside every value.",
-                  "n is small: 30 s, 54.8 s, 10 s, two 150 s clips. These are scoped measurements.",
-                ].map((line) => (
-                  <li key={line} className="flex gap-2 text-[12.5px] leading-snug text-[var(--ink-2)]">
-                    <span aria-hidden className="text-[var(--signal-dim)]">→</span>
-                    {line}
-                  </li>
                 ))}
-              </ul>
-            </div>
-            <div className="mt-6 border-t border-[var(--rule)] pt-3">
-              <div className="flex items-baseline justify-between">
-                <span className="mono-label text-[var(--muted)]">Test suite</span>
-                <span className="mono-readout text-[13px] text-[var(--ink)]">460 / 468</span>
               </div>
-              <p className="mt-1 text-[11.5px] text-[var(--muted)]">
-                7 skipped, 1 known pre-existing failure · 13 API routes exercised
+            </div>
+
+            <div className="plate-paper flex flex-1 flex-col justify-between p-4" data-reveal>
+              <div>
+                <h3 className="display text-[clamp(1.2rem,1.8vw,1.5rem)] text-[var(--ink)]">
+                  How to read these
+                </h3>
+                <ul className="mt-2.5 space-y-2">
+                  {[
+                    "DER is speaker timing & attribution error, never WER.",
+                    "Sherpa stays default: Nemotron cut ES2005a by 37.8% (5.87 s) but missed quiet speech on ES2002a (30.01% vs 26.87%).",
+                    "Scoped clips (10 s, 30 s, two 150 s) — not full corpus claims.",
+                  ].map((line) => (
+                    <li key={line} className="flex gap-2 text-[12px] leading-snug text-[var(--ink-2)]">
+                      <span aria-hidden className="font-mono text-[var(--signal-dim)]">
+                        →
+                      </span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mono-label mt-3 border-t border-[var(--rule)] pt-2 text-[9.5px] text-[var(--muted)]">
+                NOTSOFAR 10 s: Nemotron 8.27–8.49% JER · 90.1–90.4% Overlap F1
               </p>
             </div>
           </div>

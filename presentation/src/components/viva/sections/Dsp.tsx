@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { DSP_SUBSECTIONS } from "@/data/dspAndAiData";
 import { TIMELINE_SEGMENTS_3D } from "@/data/sceneData";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { registerGsap, useMediaQuery, useReducedMotion, useStationReveal } from "../motion";
 import { StationHeader } from "../ui";
@@ -533,8 +534,8 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
       <div className="flex items-center gap-3">
         <span className="font-mono text-[10px] text-white/60">attempted separation (SepFormer)</span>
         <span className="h-px flex-1 bg-white/20" aria-hidden />
-        <span className="border border-[var(--amber)] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[var(--amber)]">
-          CONFIDENCE GATE — FAILED
+        <span className="border border-[var(--signal)] px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[var(--signal)]">
+          CONFIDENCE GATE — 2 / 3 PASS
         </span>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
@@ -542,8 +543,8 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
         <WaveRow label="voice B" stroke="var(--amber)" d={wavePath((t) => Math.sin(t * Math.PI * 2 * 7) * 0.5 + Math.sin(t * Math.PI * 2 * 2) * 0.3, 130)} height={130} />
       </div>
       <p className="text-[12px] leading-snug text-white/60">
-        SI-SDR improved on 2 of 3 pairs (+15.95, +7.86 dB) yet every full recovery failed the recognition
-        gate — separation stays experimental.
+        Fixing unnormalized amplitude (peak ~35.5 → shared-peak 0.98) lifted confirmed overlap gate
+        passes from 0/3 to 2/3 (false accepts 2/9 → 1/9) — separation stays experimental.
       </p>
     </div>
   );
@@ -554,9 +555,9 @@ function DspVisual({ stageIndex }: { stageIndex: number }) {
     <div className="plate relative flex h-full flex-col overflow-hidden p-4 sm:p-5">
       <div className="mono-label flex items-center justify-between text-white/60">
         <span>Inspection scope</span>
-        <span className="text-[var(--signal)]">{SCOPE_LABELS[stageIndex]}</span>
+        <span className="text-[var(--signal)]" data-step-text>{SCOPE_LABELS[stageIndex]}</span>
       </div>
-      <div className="relative mt-4 min-h-0 flex-1">
+      <div className="relative mt-4 min-h-0 flex-1" data-step-text>
         <StageGraphic stageIndex={stageIndex} />
       </div>
     </div>
@@ -564,9 +565,10 @@ function DspVisual({ stageIndex }: { stageIndex: number }) {
 }
 
 function Formula({ formula, featured = false }: { formula: string; featured?: boolean }) {
-  const parts = formula.split("|").map((part) => part.trim()).filter(Boolean);
+  const parts = formula.split(/\s+\|\s+/).map((part) => part.trim()).filter(Boolean);
   return (
     <div
+      data-step-text={featured ? "" : undefined}
       className={
         featured
           ? "mt-4 flex min-h-[108px] flex-col justify-center space-y-2 border border-[var(--rule-strong)] border-l-[3px] border-l-[var(--signal-dim)] bg-[var(--paper-2)] px-6 py-5"
@@ -595,8 +597,41 @@ export function Dsp() {
   const desktop = useMediaQuery("(min-width: 1024px)");
   const root = useRef<HTMLElement>(null);
   const walk = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const prevActive = useRef(0);
   const [active, setActive] = useState(0);
   useStationReveal(root, reduced);
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el || reduced) {
+      prevActive.current = active;
+      return;
+    }
+    const delta = active - prevActive.current;
+    prevActive.current = active;
+    if (delta === 0) return;
+    registerGsap();
+    const texts = el.querySelectorAll("[data-step-text]");
+    const dir = Math.sign(delta);
+    if (texts.length) {
+      gsap.fromTo(
+        texts,
+        {
+          clipPath: dir >= 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
+          x: 8 * dir,
+        },
+        {
+          clipPath: "inset(0 0% 0 0%)",
+          x: 0,
+          duration: 0.42,
+          stagger: 0.04,
+          ease: "power3.out",
+          overwrite: "auto",
+        }
+      );
+    }
+  }, [active, reduced]);
 
   useEffect(() => {
     if (reduced || !desktop || !walk.current) return;
@@ -709,12 +744,12 @@ export function Dsp() {
                 </div>
               </div>
 
-              <div className="grid h-[min(460px,54vh)] gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
+              <div ref={gridRef} className="grid h-[min(460px,54vh)] gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
                 <DspVisual stageIndex={active} />
 
                 <div className="flex min-h-0 flex-col">
                   <div className="plate-paper flex h-full flex-col overflow-hidden p-5">
-                    <div className="flex items-baseline justify-between gap-3">
+                    <div className="flex items-baseline justify-between gap-3" data-step-text>
                       <h3 className="display text-[clamp(1.6rem,2.6vw,2.3rem)] text-[var(--ink)]">
                         {stage.title}
                       </h3>
@@ -723,11 +758,11 @@ export function Dsp() {
                       </span>
                     </div>
                     {stage.formula ? <Formula formula={stage.formula} featured /> : null}
-                    <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--ink-2)]">
+                    <p className="mt-4 text-[13.5px] leading-relaxed text-[var(--ink-2)]" data-step-text>
                       {stage.summary}
                     </p>
                     {stage.details ? (
-                      <ul className="mt-2 space-y-1">
+                      <ul className="mt-2 space-y-1" data-step-text>
                         {stage.details.map((detail) => (
                           <li key={detail} className="flex gap-2 text-[12px] leading-snug text-[var(--muted)]">
                             <span aria-hidden className="text-[var(--signal-dim)]">+</span>
@@ -737,7 +772,7 @@ export function Dsp() {
                       </ul>
                     ) : null}
                     {stage.caveat ? (
-                      <p className="mt-auto border-t border-[var(--rule)] pt-3 text-[12px] leading-snug text-[var(--amber-ink)]">
+                      <p className="mt-auto border-t border-[var(--rule)] pt-3 text-[12px] leading-snug text-[var(--amber-ink)]" data-step-text>
                         Caveat · {stage.caveat}
                       </p>
                     ) : null}
@@ -756,7 +791,7 @@ export function Dsp() {
 
         <p className="mono-label mt-6 max-w-[80ch] text-[var(--muted)]" data-reveal>
           Honest edge · overlap detection flags simultaneous speech; it does not prove clean separation.
-          All three full recovery attempts failed the recognition-confidence gate.
+          SepFormer shared-peak normalization (0.98) lifted gate passes from 0/3 to 2/3, remaining experimental.
         </p>
       </div>
     </section>

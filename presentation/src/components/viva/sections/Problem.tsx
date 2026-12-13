@@ -9,20 +9,20 @@ const FAILURES = [
   {
     index: "A",
     title: "No speaker",
-    claim: "A transcript says what was said, never who said it.",
-    answer: "Embeddings, complete-linkage clustering, then identity verification from dialogue evidence.",
+    claim: "A plain transcript shows what was said, never who said it.",
+    answer: "Acoustic diarization + conversational identity verification from dialogue cues, not guesswork.",
   },
   {
     index: "B",
     title: "No evidence",
-    claim: "A summary drifts away from the utterance it came from.",
-    answer: "Every content unit keeps its source utterance, timestamps, verbatim quote and edge context.",
+    claim: "AI summaries often hallucinate or drift away from the original words.",
+    answer: "Every fact, decision, and task keeps its exact timestamp, speaker, and verbatim quote.",
   },
   {
     index: "C",
     title: "No memory",
     claim: "Each meeting starts from zero, and old decisions never retire.",
-    answer: "A project graph with NOVEL, REINFORCE, SUPERSEDE, CONTRADICT and ELABORATE edges.",
+    answer: "A persistent knowledge graph (REINFORCE, SUPERSEDE, CONTRADICT) with an immutable audit log.",
   },
 ];
 

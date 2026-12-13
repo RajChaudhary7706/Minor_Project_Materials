@@ -21,7 +21,7 @@ export function StationHeader({
         dark ? "border-white/20" : "border-[var(--rule-strong)]"
       }`}
     >
-      <div className={`mono-label pt-2 ${dark ? "text-white/55" : "text-[var(--muted)]"}`}>
+      <div className={`mono-label pt-2 ${dark ? "text-white/70" : "text-[var(--muted)]"}`}>
         {index} / {label}
       </div>
       <div>
@@ -35,7 +35,7 @@ export function StationHeader({
         {lede ? (
           <p
             className={`mt-3 max-w-[62ch] text-[15px] leading-relaxed ${
-              dark ? "text-white/70" : "text-[var(--muted)]"
+              dark ? "text-white/85" : "text-[var(--muted)]"
             }`}
           >
             {lede}

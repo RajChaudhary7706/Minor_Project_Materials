@@ -114,7 +114,7 @@ export const KNOWLEDGE_NODES_3D: GraphNode3D[] = [
     type: "Content Unit",
     pos: [2.7, -1.5, -0.3],
     color: "#F59E0B",
-    provenance: "status = superseded (weight 0.3) via SUPERSEDE edge",
+    provenance: "status = superseded (weight 0.35) via SUPERSEDE edge",
   },
   {
     id: "dec_new",
