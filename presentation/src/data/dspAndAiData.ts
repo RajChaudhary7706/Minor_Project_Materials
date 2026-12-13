@@ -11,7 +11,7 @@ export interface DspStageInfo {
 export const DSP_SUBSECTIONS: DspStageInfo[] = [
   {
     id: "physics",
-    num: "12.1",
+    num: "01",
     title: "Physics of Sound",
     summary:
       "Sound propagates as air-pressure variations; a microphone transduces pressure fluctuations into an electrical voltage waveform.",
@@ -22,155 +22,70 @@ export const DSP_SUBSECTIONS: DspStageInfo[] = [
     ],
   },
   {
-    id: "sampling",
-    num: "12.2",
-    title: "Discrete Sampling",
-    formula: "t = n / Fs   |   duration = N / Fs",
+    id: "conditioning",
+    num: "02",
+    title: "Audio Conditioning & Standardization",
     summary:
-      "Continuous acoustic pressure is discretized at regular intervals determined by sampling frequency Fs.",
+      "Standardizes raw recordings into a clean 16 kHz mono stream with zero-mean centering, anti-aliased resampling, and peak scaling (0.95 ceiling) before model inference.",
     details: [
-      "Sample index n maps directly to recording timestamp t = n / Fs.",
-      "Total recording duration equals total sample count divided by Fs.",
-    ],
-  },
-  {
-    id: "canonical-16k",
-    num: "12.3",
-    title: "Canonical 16 kHz Processing",
-    formula: "Nyquist Limit = Fs / 2 = 8 kHz",
-    summary:
-      "The pipeline standardizes working audio to 16 kHz mono for compatibility with speech segmentation, embedding, and Whisper models.",
-    details: [
-      "Captures speech spectral energy below 8 kHz.",
-      "Original source recordings are preserved separately.",
+      "Downsamples to 16 kHz mono (capturing speech up to 8 kHz) while keeping original source audio untouched.",
+      "Removes constant DC bias and scales peak amplitude to a consistent, clip-free range.",
     ],
     caveat:
-      "Upsampling cannot recover lost high frequencies; 16 kHz is chosen for speech-model compatibility, not as a universal music/audio ideal.",
-  },
-  {
-    id: "mono",
-    num: "12.4",
-    title: "Mono Conversion",
-    formula: "mono[n] = (left[n] + right[n]) / 2",
-    summary:
-      "Averages multi-channel stereo inputs into a single acoustic stream required by baseline VAD and STT stages.",
-    caveat:
-      "Spatial channel cues are lost, and opposite-phase channels can partially cancel when summed.",
-  },
-  {
-    id: "dc-offset",
-    num: "12.5",
-    title: "DC Offset Removal",
-    formula: "mean = sum(x[n]) / N   |   centered[n] = x[n] − mean",
-    summary:
-      "Subtracts the global sample mean to center the waveform strictly around zero before frame energy or peak checks.",
-    caveat: "Removes constant electrical/DC bias only; does not remove acoustic noise.",
-  },
-  {
-    id: "peak-norm",
-    num: "12.6",
-    title: "Peak Normalization",
-    formula: "peak = max(|centered|)   |   normalized[n] = 0.95 × centered[n] / peak",
-    summary:
-      "Scales peak amplitude to 0.95 full-scale so quiet and loud recordings sit in a consistent dynamic range without clipping.",
-    caveat:
-      "Normalization is NOT denoising: scaling a weak recording equally amplifies background noise.",
-  },
-  {
-    id: "resampling",
-    num: "12.7",
-    title: "Linear vs Anti-Aliased Resampling",
-    summary:
-      "Baseline paths may use linear resampling for fast tests; the real-model pipeline applies anti-aliased polyphase filtering.",
-    details: [
-      "Low-pass anti-aliasing prevents high frequencies from folding into false low-frequency aliases during downsampling.",
-      "Downsampled copies never overwrite the original uploaded recording.",
-    ],
-  },
-  {
-    id: "rms-dbfs",
-    num: "12.8",
-    title: "RMS Energy & dBFS",
-    formula: "RMS = √(sum(x[n]²) / M)   |   level_dBFS = 20 × log₁₀(max(RMS, ε))",
-    summary:
-      "Computes short-time frame root-mean-square energy and expresses it on a logarithmic decibel scale relative to full scale.",
-    details: [
-      "Provides frame-level signal activity curves for baseline energy VAD.",
-    ],
+      "Conditioning ensures consistent dynamic range for VAD and STT, but does not remove background acoustic noise.",
   },
   {
     id: "vad",
-    num: "12.9",
-    title: "Voice Activity Detection (VAD)",
+    num: "03",
+    title: "Voice Activity & Energy Framing (VAD)",
     summary:
-      "Classifies short-time frames into speech-active versus silence/background intervals using energy thresholds + adaptive noise floor or learned segmentation.",
+      "Measures short-time frame energy against an adaptive noise floor to separate speech-active intervals from silence and background gaps.",
+    details: [
+      "Evaluates frame-level energy curves to gate out non-speech regions before embedding or transcription.",
+    ],
     caveat:
-      "Energy VAD fails under loud background noise, unusually quiet speech, speech-like music/machinery, overlap, and strong reverberation; VAD detects activity, not identity or words.",
-  },
-  {
-    id: "fft",
-    num: "12.10",
-    title: "Discrete Fourier Transform (DFT / FFT)",
-    formula: "X[k] = Σ x[n] · exp(−j2πkn / N)",
-    summary:
-      "Decomposes a time-domain window into complex frequency bins, with spectral resolution governed by frame length N and Fs.",
+      "VAD detects acoustic activity, not words or speaker identity; loud background noise or reverberation can trigger false positives.",
   },
   {
     id: "stft",
-    num: "12.11",
-    title: "STFT & Hann Windowing",
-    formula: "w[n] = 0.5 × (1 − cos(2πn / (N − 1)))",
+    num: "04",
+    title: "Time–Frequency Representation (STFT)",
     summary:
-      "Applies overlapping Hann-windowed frames to suppress boundary discontinuities and render a time-frequency spectrogram.",
-  },
-  {
-    id: "embeddings",
-    num: "12.12",
-    title: "Speaker Embeddings",
-    formula: "e = embedding_model(region) ∈ ℝ¹⁹² or ℝ⁵¹²",
-    summary:
-      "Encodes each speech region into a 192- or 512-dimensional acoustic vector capturing vocal characteristics.",
-    caveat:
-      "An embedding is an acoustic representation—NOT a person's name. Quality degrades under noise, very short segments, microphone changes, fatigue/illness, accents, overlap, and similar voices.",
+      "Transforms overlapping windowed audio frames into a time–frequency spectrogram so downstream neural models can inspect spectral structure over time.",
+    details: [
+      "Smooth windowing reduces frame-boundary artifacts while balancing time and frequency resolution.",
+    ],
   },
   {
     id: "clustering",
-    num: "12.13",
-    title: "Diarization Backends & Clustering",
-    formula: "d(a, b) = 1 − (a · b) / (‖a‖ × ‖b‖)",
+    num: "05",
+    title: "Speaker Embeddings & Clustering",
     summary:
-      "Default Sherpa backend (pyannote 3.0 + TitaNet-small + cosine complete-linkage clustering); optional NVIDIA Nemotron-3 GGUF predicts up to 8 speaker channels directly on CPU.",
+      "Encodes each speech region into a high-dimensional acoustic voice vector, then groups similar regions into anonymous speaker clusters (SPEAKER_00, SPEAKER_01).",
+    details: [
+      "Default Sherpa backend (pyannote 3.0 + TitaNet-small + complete-linkage clustering); optional NVIDIA Nemotron-3 GGUF runs up to 8 speaker channels on CPU.",
+    ],
     caveat:
-      "A high distance threshold over-merges distinct speakers; a low threshold over-splits one speaker. Outputs stay anonymous (SPEAKER_00, SPEAKER_01).",
+      "Embeddings capture acoustic similarity, not a person's name; threshold tuning trades off over-merging vs over-splitting speakers.",
   },
   {
     id: "timeline",
-    num: "12.14",
+    num: "06",
     title: "Timestamp-Preserving Timeline",
     summary:
-      "Emits ordered segments retaining original recording timestamps alongside clip paths, overlap flags, and provenance metadata.",
+      "Emits ordered speaker segments retaining original recording timestamps alongside clip paths, overlap flags, and provenance metadata.",
     details: [
       "Fields: segment_id, speaker_label, start_time, end_time, clip_path, is_overlap, provenance, optional confidence.",
     ],
   },
   {
-    id: "overlap-detect",
-    num: "12.15",
-    title: "Overlap Detection",
-    formula: "o = max(0, min(b, d) − max(a, c)) > 0",
+    id: "overlap",
+    num: "07",
+    title: "Overlap Detection & Separation Gate",
     summary:
-      "Retains both concurrent speaker labels when intervals intersect and marks segments as overlapping.",
+      "Flags simultaneous speech intervals so both speaker labels survive, and gates experimental SepFormer source separation behind recognition-confidence checks.",
     caveat:
-      "Overlap detection flags simultaneous speech uncertainty; it does NOT prove clean acoustic source isolation.",
-  },
-  {
-    id: "overlap-sep",
-    num: "12.16",
-    title: "Experimental Overlap Separation",
-    summary:
-      "Tests SepFormer source separation combined with voice matching and a shared-peak normalization fix (peak ~35.5 → 0.98) before the recognition-confidence gate.",
-    caveat:
-      "Experimental only: fixing unnormalized output amplitude improved confirmed overlap gate passes from 0/3 to 2/3 (false accepts 2/9 → 1/9), though mixed clips still challenge ASR.",
+      "Overlap detection flags uncertainty rather than guaranteeing clean separation; mixed clips still challenge ASR accuracy.",
   },
 ];
 

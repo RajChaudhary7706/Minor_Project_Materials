@@ -1,12 +1,35 @@
 "use client";
 
-import React, { useRef } from "react";
-import { useReducedMotion, useStationReveal } from "../motion";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { registerGsap, useReducedMotion } from "../motion";
 
 export function Close() {
   const reduced = useReducedMotion();
   const root = useRef<HTMLElement>(null);
-  useStationReveal(root, reduced);
+
+  useEffect(() => {
+    const scope = root.current;
+    if (!scope || reduced) return;
+    registerGsap();
+
+    const context = gsap.context(() => {
+      gsap.from("[data-close-reveal]", {
+        y: 22,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: "expo.out",
+        scrollTrigger: {
+          trigger: scope,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    }, scope);
+
+    return () => context.revert();
+  }, [reduced]);
 
   return (
     <section
@@ -19,7 +42,7 @@ export function Close() {
         <div>
           <h2
             className="mx-auto max-w-[42ch] font-sans text-[clamp(2rem,min(5vw,6.4vh),4rem)] font-bold leading-[1.12] tracking-[-0.01em]"
-            data-reveal
+            data-close-reveal
           >
             Thank You
           </h2>
@@ -29,7 +52,7 @@ export function Close() {
       {/* Institute band */}
       <div className="bg-[var(--paper)] px-5 py-[2.5vh] text-[var(--ink)] sm:px-8">
         <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-4">
-          <div className="flex min-w-0 items-center gap-4 sm:gap-5" data-reveal>
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5" data-close-reveal>
             <div className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -49,7 +72,7 @@ export function Close() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
             className="btn ml-auto w-full sm:w-auto"
-            data-reveal
+            data-close-reveal
           >
             Return to start
             <span aria-hidden>↑</span>

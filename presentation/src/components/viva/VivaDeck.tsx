@@ -11,6 +11,7 @@ import { Knowledge } from "./sections/Knowledge";
 import { Evidence } from "./sections/Evidence";
 import { Limits } from "./sections/Limits";
 import { Close } from "./sections/Close";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const STATIONS = [
   { id: "open", num: "01", label: "Open" },
@@ -253,6 +254,7 @@ export function VivaDeck() {
         <Limits />
         <Close />
       </main>
+      <ThemeSwitcher />
     </div>
   );
 }

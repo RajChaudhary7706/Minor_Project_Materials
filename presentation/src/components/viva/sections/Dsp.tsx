@@ -11,11 +11,11 @@ import { StationHeader } from "../ui";
 type Group = "condition" | "analyse" | "identify" | "place" | "overlap";
 
 const GROUPS: { id: Group; label: string; range: [number, number] }[] = [
-  { id: "condition", label: "Condition", range: [0, 7] },
-  { id: "analyse", label: "Analyse", range: [8, 10] },
-  { id: "identify", label: "Identify", range: [11, 12] },
-  { id: "place", label: "Place", range: [13, 14] },
-  { id: "overlap", label: "Overlap", range: [15, 15] },
+  { id: "condition", label: "Condition", range: [0, 1] },
+  { id: "analyse", label: "Analyse", range: [2, 3] },
+  { id: "identify", label: "Identify", range: [4, 4] },
+  { id: "place", label: "Place", range: [5, 5] },
+  { id: "overlap", label: "Overlap", range: [6, 6] },
 ];
 
 function groupFor(index: number): Group {
@@ -24,21 +24,12 @@ function groupFor(index: number): Group {
 
 const SCOPE_LABELS = [
   "PRESSURE → VOLTAGE",
-  "SAMPLING · Fs",
-  "NYQUIST = Fs/2 = 8 kHz",
-  "MONO · (L+R)/2",
-  "DC OFFSET REMOVED",
-  "PEAK → 0.95",
-  "ANTI-ALIAS ↓ 16 kHz",
-  "RMS · dBFS",
+  "16 kHz MONO · PEAK 0.95",
   "VOICE ACTIVITY",
-  "FFT SPECTRUM",
-  "STFT · HANN",
-  "EMBEDDING SPACE",
-  "CLUSTERING · d = 1 − cos",
+  "STFT SPECTROGRAM",
+  "SPEAKER CLUSTERING",
   "SPEAKER TIMELINE",
-  "OVERLAP INTERVAL",
-  "SEPARATION GATE",
+  "OVERLAP & SEPARATION",
 ];
 
 const SPECTRUM = Array.from({ length: 16 }, (_, row) =>
@@ -148,169 +139,26 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
   }
 
   if (s === 1) {
-    const dots = Array.from({ length: 25 }, (_, i) => i / 24);
-    return (
-      <div className="flex h-full flex-col">
-        <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="min-h-0 w-full flex-1" aria-hidden>
-          <line x1="0" x2="640" y1="90" y2="90" stroke="rgba(244,241,234,0.25)" strokeDasharray="5 5" />
-          <path d={wavePath((t) => Math.sin(t * Math.PI * 2 * 2))} fill="none" stroke="var(--signal)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" opacity="0.55" />
-          {dots.map((t, i) => {
-            const y = 90 - Math.sin(t * Math.PI * 4) * 75.6;
-            return (
-              <g key={i}>
-                <line x1={t * 640} x2={t * 640} y1="90" y2={y} stroke="var(--amber)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-                <circle cx={t * 640} cy={y} r="4" fill="var(--amber)" vectorEffect="non-scaling-stroke" />
-              </g>
-            );
-          })}
-        </svg>
-        <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/60">
-          <span>n = 0</span><span>every 1/Fs seconds</span><span>t = n / Fs</span><span>duration = N / Fs</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (s === 2) {
-    const bars = Array.from({ length: 40 }, (_, i) => {
-      const f = i / 40;
-      return Math.max(0.08, Math.exp(-Math.pow(f * 3.2, 2)) * (0.7 + 0.3 * Math.abs(Math.sin(i * 1.7))));
-    });
-    return (
-      <div className="flex h-full flex-col">
-        <div className="relative flex min-h-0 flex-1 items-end gap-[2px]">
-          {bars.map((v, i) => (
-            <span
-              key={i}
-              className="block flex-1"
-              style={{
-                height: `${(v * 100).toFixed(1)}%`,
-                background: i < 16 ? "var(--signal)" : "rgba(244,241,234,0.18)",
-              }}
-            />
-          ))}
-          <div className="absolute inset-y-0 w-px border-l border-dashed border-[var(--amber)]" style={{ left: "40%" }} aria-hidden>
-            <span className="mono-label absolute -top-1 left-1 whitespace-nowrap text-[var(--amber)]">Nyquist 8 kHz</span>
-          </div>
-        </div>
-        <div className="flex justify-between border-t border-white/15 pt-2 font-mono text-[9px] text-white/60">
-          <span>0 Hz</span><span className="text-[var(--signal)]">speech energy kept</span><span>above 8 kHz discarded</span><span>Fs/2</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (s === 3) {
-    const left = (t: number) => Math.sin(t * Math.PI * 2 * 3) * 0.7;
-    const right = (t: number) => Math.sin(t * Math.PI * 2 * 3 + 0.9) * 0.7;
-    return (
-      <div className="flex h-full flex-col gap-3">
-        <WaveRow label="left" d={wavePath(left, 120)} height={120} />
-        <WaveRow label="right" d={wavePath(right, 120)} height={120} />
-        <WaveRow label="(L+R)/2" stroke="var(--amber)" d={wavePath((t) => (left(t) + right(t)) / 2, 120)} height={120} />
-        <p className="mono-label text-white/55">one channel required by VAD · STT — spatial cues are lost</p>
-      </div>
-    );
-  }
-
-  if (s === 4) {
-    return (
-      <div className="flex h-full flex-col gap-4">
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          <WaveRow label="before" d={wavePath((t) => 0.38 + speech(t) * 0.62, 160)} height={160} />
-          <span className="mono-label absolute right-2 top-1 text-[var(--amber)]">mean ≠ 0 — DC bias</span>
-        </div>
-        <WaveRow label="centred" d={wavePath((t) => speech(t) * 0.85, 160)} height={160} />
-        <p className="mono-label text-white/55">centred[n] = x[n] − mean · bias only, not acoustic noise</p>
-      </div>
-    );
-  }
-
-  if (s === 5) {
     return (
       <div className="flex h-full flex-col gap-4">
         <div className="relative flex min-h-0 flex-1 flex-col">
           <span className="mono-label absolute left-[76px] top-0 text-[var(--amber)]">+0.95 ceiling</span>
-          <WaveRow label="loud" d={wavePath((t) => speech(t) * 1.05, 170)} height={170} />
+          <WaveRow label="raw" d={wavePath((t) => 0.25 + speech(t) * 0.95, 170)} height={170} />
           <span className="mono-label absolute bottom-0 left-[76px] text-[var(--amber)]">−0.95 ceiling</span>
           <span className="absolute inset-x-[76px] top-[14%] border-t border-dashed [border-color:color-mix(in_srgb,var(--amber)_70%,transparent)]" aria-hidden />
           <span className="absolute inset-x-[76px] bottom-[14%] border-t border-dashed [border-color:color-mix(in_srgb,var(--amber)_70%,transparent)]" aria-hidden />
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] text-[var(--signal)]">× 0.95 / peak</span>
+          <span className="font-mono text-[10px] text-[var(--signal)]">16 kHz mono · zero-mean · × 0.95</span>
           <span className="h-px flex-1 bg-white/20" aria-hidden />
-          <span className="font-mono text-[10px] text-white/60">consistent range, no clipping — scaling is not denoising</span>
+          <span className="font-mono text-[10px] text-white/60">consistent range, no clipping</span>
         </div>
-        <WaveRow label="scaled" d={wavePath((t) => speech(t) * 0.72, 170)} height={170} />
+        <WaveRow label="clean" d={wavePath((t) => speech(t) * 0.72, 170)} height={170} />
       </div>
     );
   }
 
-  if (s === 6) {
-    const dense = Array.from({ length: 49 }, (_, i) => i / 48);
-    const sparse = Array.from({ length: 13 }, (_, i) => i / 12);
-    return (
-      <div className="flex h-full items-center gap-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <div>
-            <p className="mono-label mb-1 text-white/55">native rate — many samples</p>
-            <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="h-[86px] w-full" aria-hidden>
-              <path d={wavePath((t) => Math.sin(t * Math.PI * 2 * 2))} fill="none" stroke="var(--signal)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" opacity="0.6" />
-              {dense.map((t, i) => (
-                <circle key={i} cx={t * 640} cy={90 - Math.sin(t * Math.PI * 4) * 75} r="3" fill="var(--signal)" vectorEffect="non-scaling-stroke" />
-              ))}
-            </svg>
-          </div>
-          <div>
-            <p className="mono-label mb-1 text-white/55">after anti-alias filter — 16 kHz</p>
-            <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="h-[86px] w-full" aria-hidden>
-              <path d={wavePath((t) => Math.sin(t * Math.PI * 2 * 2))} fill="none" stroke="var(--amber)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-              {sparse.map((t, i) => (
-                <circle key={i} cx={t * 640} cy={90 - Math.sin(t * Math.PI * 4) * 75} r="4" fill="var(--amber)" vectorEffect="non-scaling-stroke" />
-              ))}
-            </svg>
-          </div>
-        </div>
-        <div className="hidden w-[110px] shrink-0 border border-white/20 p-2 text-center md:block">
-          <p className="mono-label text-[var(--amber)]">low-pass</p>
-          <p className="mt-1 text-[9px] leading-snug text-white/55">blocks aliasing before downsampling</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (s === 7) {
-    const frames = [0.08, 0.32, 0.55, 0.4, 0.72, 0.9, 0.5, 0.22];
-    return (
-      <div className="flex h-full flex-col">
-        <div className="relative min-h-0 flex-1">
-          <WaveRow label="audio" d={wavePath(speech, 200)} height={200} />
-          {frames.map((_, i) => (
-            <span
-              key={i}
-              aria-hidden
-              className="absolute bottom-0 top-0 border-l border-dashed border-white/20"
-              style={{ left: `calc(76px + (100% - 76px) * ${(i + 1) / frames.length})` }}
-            />
-          ))}
-        </div>
-        <div className="relative mt-3 flex items-end gap-[2px] border-t border-white/15 pt-2" style={{ marginLeft: 76 }}>
-          {frames.map((v, i) => (
-            <div key={i} className="flex flex-1 flex-col items-center gap-1">
-              <span
-                className="block w-full [background:color-mix(in_srgb,var(--amber)_80%,transparent)]"
-                style={{ height: `${8 + v * 44}px` }}
-              />
-              <span className="font-mono text-[8px] text-white/55">{(-36 + v * 30).toFixed(0)}dB</span>
-            </div>
-          ))}
-          <span className="mono-label absolute -top-5 left-0 text-white/55">frame RMS → dBFS</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (s === 8) {
+  if (s === 2) {
     const segs: [number, number, boolean][] = [
       [0, 14, false], [14, 34, true], [34, 46, false], [46, 68, true], [68, 78, false], [78, 100, true],
     ];
@@ -342,31 +190,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     );
   }
 
-  if (s === 9) {
-    const peaks = [0.15, 0.4, 0.85, 0.55, 0.95, 0.45, 0.7, 0.3, 0.18, 0.42, 0.6, 0.28, 0.12, 0.08, 0.05, 0.04];
-    return (
-      <div className="flex h-full items-center gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="mono-label mb-1 text-white/55">time window x[n]</p>
-          <svg viewBox="0 0 640 180" preserveAspectRatio="none" className="h-[120px] w-full" aria-hidden>
-            <path d={wavePath(speech)} fill="none" stroke="var(--signal)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </div>
-        <span aria-hidden className="font-mono text-lg text-[var(--amber)]">→</span>
-        <div className="min-w-0 flex-1">
-          <p className="mono-label mb-1 text-white/55">frequency bins X[k]</p>
-          <div className="flex h-[120px] items-end gap-[3px]">
-            {peaks.map((v, i) => (
-              <span key={i} className="block flex-1 [background:color-mix(in_srgb,var(--amber)_85%,transparent)]" style={{ height: `${(v * 100).toFixed(1)}%` }} />
-            ))}
-          </div>
-          <p className="mt-1 font-mono text-[9px] text-white/55">resolution set by frame length N and Fs</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (s === 10) {
+  if (s === 3) {
     return (
       <div className="flex h-full gap-3">
         <div className="grid min-w-0 flex-1 gap-[2px]" style={{ gridTemplateRows: "repeat(16, minmax(0,1fr))" }}>
@@ -403,34 +227,7 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
     );
   }
 
-  if (s === 11) {
-    return (
-      <div className="relative h-full border border-white/15">
-        {[0.25, 0.5, 0.75].map((line) => (
-          <React.Fragment key={line}>
-            <span className="absolute inset-y-0 w-px bg-white/10" style={{ left: `${line * 100}%` }} />
-            <span className="absolute inset-x-0 h-px bg-white/10" style={{ top: `${line * 100}%` }} />
-          </React.Fragment>
-        ))}
-        {EMBEDDINGS.map((point, index) => (
-          <span
-            key={index}
-            className="absolute h-[7px] w-[7px] rounded-full"
-            style={{
-              left: `${(point.x * 100).toFixed(2)}%`,
-              top: `${((1 - point.y) * 100).toFixed(2)}%`,
-              background: CLUSTER_COLOR[point.cluster],
-              boxShadow: `0 0 0 2px rgba(14,15,16,0.9)`,
-            }}
-          />
-        ))}
-        <span className="mono-label absolute bottom-2 left-2 text-white/60">192-D or 512-D per region</span>
-        <span className="mono-label absolute right-2 top-2 text-white/60">acoustic vector — not a name</span>
-      </div>
-    );
-  }
-
-  if (s === 12) {
+  if (s === 4) {
     return (
       <div className="relative h-full border border-white/15">
         {[0.25, 0.5, 0.75].map((line) => (
@@ -466,13 +263,13 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
             }}
           />
         ))}
-        <span className="mono-label absolute bottom-2 left-2 text-white/60">complete-linkage · threshold tuned on dev data</span>
+        <span className="mono-label absolute bottom-2 left-2 text-white/60">acoustic embeddings · anonymous speaker clusters</span>
         <span className="mono-label absolute right-2 top-2 text-white/60">too high → merge · too low → split</span>
       </div>
     );
   }
 
-  if (s === 13) {
+  if (s === 5) {
     return (
       <div className="flex h-full flex-col justify-center gap-5">
         {(["SPEAKER_00", "SPEAKER_01", "SPEAKER_02"] as const).map((speaker, lane) => (
@@ -502,28 +299,6 @@ function StageGraphic({ stageIndex }: { stageIndex: number }) {
           <span>amber = overlap flagged</span>
           <span>end</span>
         </div>
-      </div>
-    );
-  }
-
-  if (s === 14) {
-    return (
-      <div className="flex h-full flex-col justify-center gap-6">
-        <div className="relative h-24">
-          <span className="absolute left-[8%] top-2 h-7 border border-[var(--signal)] [background:color-mix(in_srgb,var(--signal)_20%,transparent)]" style={{ width: "52%" }}>
-            <span className="mono-label absolute -top-5 left-0 text-[var(--signal)]">a → b</span>
-          </span>
-          <span className="absolute left-[42%] top-[52px] h-7 border border-[var(--amber)] [background:color-mix(in_srgb,var(--amber)_20%,transparent)]" style={{ width: "44%" }}>
-            <span className="mono-label absolute -top-5 left-0 text-[var(--amber)]">c → d</span>
-          </span>
-          <span className="absolute left-[42%] top-2 h-[84px] w-[18%] border-x border-dashed border-white/50 bg-white/10" />
-        </div>
-        <p className="mono-readout text-[13px] text-[var(--paper)]">
-          o = max(0, min(b, d) − max(a, c)) &gt; 0
-        </p>
-        <p className="max-w-[52ch] text-[12.5px] leading-snug text-white/60">
-          Both speaker labels survive simultaneous speech; the overlap is flagged, not discarded.
-        </p>
       </div>
     );
   }
@@ -674,7 +449,7 @@ export function Dsp() {
       index="04"
       label="DSP engine"
       title="Inside the DSP engine"
-      lede="Sixteen stages turn air pressure into a speaker timeline. Most of the work is careful conditioning and honest uncertainty, not a single model."
+      lede="Seven stages turn air pressure into a speaker timeline. Most of the work is careful conditioning and honest uncertainty, not a single model."
     />
   );
 
@@ -704,7 +479,7 @@ export function Dsp() {
             </div>
           </>
         ) : (
-          <div ref={walk} className="relative" style={{ height: "300vh" }}>
+          <div ref={walk} className="relative" style={{ height: "220vh" }}>
             <div className="sticky top-0 flex h-[100svh] flex-col justify-center pb-6 pt-16">
               {dspHeader}
               <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-3">

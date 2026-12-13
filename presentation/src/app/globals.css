@@ -32,14 +32,24 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* The entry and thank-you pages keep the institute navy from the college template;
-   everything between them uses the warm measurement palette above. */
+/* The entry, thank-you, and navbar keep the institute navy from the college template;
+   everything between them uses the warm measurement palette above by default. */
 #open,
 #close,
-#viva-navbar {
+#viva-navbar,
+html[data-theme="navy"] {
   --ink: #111c3a;
   --ink-2: #263252;
+  --muted: #4a5675;
+  --rule: rgba(17, 28, 58, 0.16);
+  --rule-strong: rgba(17, 28, 58, 0.34);
+
+  --foam-0: #e5e8f0;
+  --foam-1: #d8dde8;
+  --foam-2: #c7cedd;
   --paper: #f2f3f6;
+  --paper-2: #e9ecf2;
+
   --chamber-0: #0b1538;
   --chamber-1: #101e4a;
   --chamber-2: #15256d;
@@ -49,6 +59,54 @@
   --amber: #3e698d;
   --amber-ink: #274b66;
   --amber-soft: #b6c7d5;
+}
+
+html[data-theme="warm"] {
+  --ink: #14161a;
+  --ink-2: #2a2d31;
+  --muted: #5c5f63;
+  --rule: rgba(20, 22, 26, 0.16);
+  --rule-strong: rgba(20, 22, 26, 0.34);
+
+  --foam-0: #dedad1;
+  --foam-1: #d2cdc3;
+  --foam-2: #c3beb4;
+  --paper: #f4f1ea;
+  --paper-2: #eae5da;
+
+  --chamber-0: #0e0f10;
+  --chamber-1: #16181a;
+  --chamber-2: #222528;
+  --chamber-3: #2f3337;
+  --signal: #3fbf93;
+  --signal-dim: #1f6b52;
+  --amber: #d99a2b;
+  --amber-ink: #7a4f0d;
+  --amber-soft: #f0c46b;
+}
+
+html[data-theme="slate"] {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --rule: rgba(15, 23, 42, 0.15);
+  --rule-strong: rgba(15, 23, 42, 0.32);
+
+  --foam-0: #e2e8f0;
+  --foam-1: #cbd5e1;
+  --foam-2: #94a3b8;
+  --paper: #f8fafc;
+  --paper-2: #f1f5f9;
+
+  --chamber-0: #090d16;
+  --chamber-1: #0f172a;
+  --chamber-2: #1e293b;
+  --chamber-3: #334155;
+  --signal: #0ea5e9;
+  --signal-dim: #0369a1;
+  --amber: #f59e0b;
+  --amber-ink: #92400e;
+  --amber-soft: #fcd34d;
 }
 
 * {
