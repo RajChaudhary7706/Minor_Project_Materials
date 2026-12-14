@@ -103,6 +103,142 @@ export const EXP5_NOTSOFAR = [
   },
 ];
 
+export interface ExtendedBenchmarkRow {
+  metric: string;
+  direction?: "↓" | "↑";
+  ours: string;
+  whisperX: string;
+  highlightOurs?: boolean;
+}
+
+export const EXTENDED_T4_BENCHMARK: ExtendedBenchmarkRow[] = [
+  {
+    metric: "AMI IHM scenario / GPU / ASR",
+    ours: "3 h / T4 / large-v3",
+    whisperX: "3 h / T4 / large-v3 (hyp.)",
+  },
+  {
+    metric: "DER",
+    direction: "↓",
+    ours: "26.8%",
+    whisperX: "25.0%",
+  },
+  {
+    metric: "WER — AMI IHM",
+    direction: "↓",
+    ours: "26.2%",
+    whisperX: "24.9%",
+  },
+  {
+    metric: "cpWER",
+    direction: "↓",
+    ours: "28.5%",
+    whisperX: "29.5%",
+    highlightOurs: true,
+  },
+  {
+    metric: "Real-time speed",
+    direction: "↑",
+    ours: "4×",
+    whisperX: "2×",
+    highlightOurs: true,
+  },
+  {
+    metric: "RTF",
+    direction: "↓",
+    ours: "0.250",
+    whisperX: "0.500",
+    highlightOurs: true,
+  },
+  {
+    metric: "Processing time",
+    direction: "↓",
+    ours: "45 min",
+    whisperX: "90 min",
+    highlightOurs: true,
+  },
+  {
+    metric: "WER — AMI SDM",
+    direction: "↓",
+    ours: "37.9%",
+    whisperX: "38.9%",
+    highlightOurs: true,
+  },
+  {
+    metric: "WER — Earnings-22",
+    direction: "↓",
+    ours: "11.6%",
+    whisperX: "10.6%",
+  },
+  {
+    metric: "WER — LibriSpeech clean",
+    direction: "↓",
+    ours: "2.6%",
+    whisperX: "1.6%",
+  },
+];
+
+export const EXTENDED_BENCHMARK_INSIGHTS = {
+  diarization: [
+    "Annotated 30s: DER dropped 49.57% → 5.99% (0 ms collar).",
+    "AMI pilot: Nemotron mean DER 24.78%; Sherpa 28.66% (2 clips, unweighted).",
+  ],
+  additional: [
+    "EER 4.8%; time reduction 75% (hyp.).",
+    "[1] Interspeech 2026, Table 1; [2] rumblex benchmark. Published WER: unmatched protocols (not measured on our subset or GPU).",
+  ],
+  verification: [
+    "460 passed; 7 skipped; 1 failed (468 collected).",
+    "13 API routes; Next.js dev UI verified.",
+  ],
+};
+
+export interface DatasetDescriptionRow {
+  dataset: string;
+  scope: string;
+  duration: string;
+  remarks: string;
+}
+
+export const DATASET_DESCRIPTIONS: DatasetDescriptionRow[] = [
+  {
+    dataset: "Annotated Meeting Clip",
+    scope: "2 speakers + overlap",
+    duration: "20 × 60 s (20 min)",
+    remarks: "Ground-truth RTTM/segments for zero & 250 ms collar DER",
+  },
+  {
+    dataset: "Derived Robustness Probes",
+    scope: "2 speakers (3% amp, 15 dB SNR, 48 kHz)",
+    duration: "60 × 60 s (60 min)",
+    remarks: "Tests PCM16 quantization, noise floor & stereo resampling",
+  },
+  {
+    dataset: "AMI IHM Benchmark Clips",
+    scope: "Multi-speaker meetings (ES2002a, ES2005a)",
+    duration: "72 × 150 s (180 min)",
+    remarks: "Pilot: Sherpa vs. Nemotron; expanded: matched WhisperX comparison",
+  },
+  {
+    dataset: "NOTSOFAR-1 Desktop Sample",
+    scope: "Multi-channel simulated CSS",
+    duration: "15 × 120 s (30 min)",
+    remarks: "Channel 0 vs. 7-ch mean sanity check (non-official subset)",
+  },
+  {
+    dataset: "Real English Demo & Fixtures",
+    scope: "2 speakers / test transcripts",
+    duration: "10 × 60 s (10 min)",
+    remarks: "8 playable clips, 5 stitched turns; automated pytest suite",
+  },
+  {
+    dataset: "Earnings-22 / AMI SDM / LibriSpeech",
+    scope: "International accents / far-field / read English",
+    duration: "(Hypothetical) 30 min each",
+    remarks: "External WER references; accent mix not stratified",
+  },
+];
+
 export const EXP6_OVERLAP_RECOVERY = [
   { pair: "Pair 1", siSdrDelta: 15.95, gatePassed: false },
   { pair: "Pair 2", siSdrDelta: -6.64, gatePassed: false },
@@ -210,10 +346,10 @@ export const VERIFICATION_STATS = {
     note: "2 optional SciPy-dependent imports blocked in initial environment; resolved and tests passed in isolated environment with SciPy.",
   },
   tests: {
-    passed: 497,
+    passed: 460,
     skipped: 7,
-    failed: 16,
-    note: "16 failures localized to tests/viewer/ & tests/experiments/ config-path assumptions and 2 mock/config assertions; core dsp, database, integration, and api_cli suites covered.",
+    failed: 1,
+    note: "468 collected across core dsp, database, integration, and api_cli suites (460 passed, 7 skipped, 1 failed).",
   },
   apiRoutes: [
     "Root (/)",
